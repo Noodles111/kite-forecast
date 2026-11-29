@@ -1,0 +1,390 @@
+"""Kite forecast frame for IJmuiden.
+
+Fetches the wind forecast and draws a 5-day kite dashboard:
+  site/kite.png         800x600 landscape (web / iPad)
+  site/kite-kindle.png  same image turned for the Kindle's portrait screen
+
+Run:  python render.py            live data
+      python render.py --demo     made-up windy week, to check the layout
+"""
+import json
+import math
+import sys
+import time
+import urllib.request
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from PIL import Image, ImageDraw, ImageFont
+
+# ---------------------------------------------------------------- settings
+SPOT_NAME = "IJmuiden"
+LAT, LON = 52.462, 4.555             # Kennemerstrand, IJmuiden
+TZ = "Europe/Amsterdam"
+
+# Wind directions (degrees the wind comes FROM).
+GOOD_DIRS = (200, 340)               # SSW .. NNW: side-on to onshore
+OK_DIRS = [(170, 200), (340, 370)]   # S and N: side-shore (370 = 10 deg)
+# Anything else (NNE .. SSE) is offshore: never kiteable.
+
+# Kite per average wind speed (knots), twin-tip. First match wins.
+KITES = [(14, 18, "13m"), (18, 22, "11m"), (22, 26, "9m"), (26, 33, "8m")]
+MIN_KN, MAX_KN = KITES[0][0], KITES[-1][1]
+MIN_SESSION_HOURS = 2                # a "go" day needs this many kiteable hours in a row
+DAYS_SHOWN = 5
+
+KINDLE_ROTATE = 90                   # degrees; use 270 if the image is upside down in the frame
+
+W, H = 800, 600
+SITE = Path(__file__).parent / "site"
+FONTS = Path(__file__).parent / "fonts"
+BLACK, DARK, MID, LIGHT, FAINT, WHITE = 0, 70, 140, 195, 228, 255
+
+
+# ---------------------------------------------------------------- data
+def fetch_forecast():
+    url = (
+        "https://api.open-meteo.com/v1/forecast"
+        f"?latitude={LAT}&longitude={LON}"
+        "&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m"
+        "&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min"
+        "&models=knmi_seamless&wind_speed_unit=kn"
+        f"&timezone={TZ.replace('/', '%2F')}&forecast_days=7"
+    )
+    last_err = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                return json.load(r)
+        except Exception as e:  # rate limits / network blips: wait and retry
+            last_err = e
+            time.sleep(20 * (attempt + 1))
+    raise SystemExit(f"Could not fetch forecast: {last_err}")
+
+
+def demo_forecast(now):
+    """A made-up week: light, building, strong (9m), side-shore (13m), offshore."""
+    start = now.replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None)
+    T, S, G, D = [], [], [], []
+    for i in range(24 * 7):
+        t = start + timedelta(hours=i)
+        x = i / 24
+        s = (7 + 3 * math.sin(x * 3) + 15 * math.exp(-((x - 2.45) / 0.55) ** 2)
+             + 11.5 * math.exp(-((x - 3.5) / 0.3) ** 2)
+             + math.sin(i * 0.37) * 0.8 + math.sin(i * 0.13 + 1) * 0.6)
+        d = (200 - 120 * max(0, 1.2 - x) if x < 1.6 else
+             230 + (x - 1.6) * 50 if x < 3.0 else 185 if x < 4.0 else 100)
+        T.append(t.strftime("%Y-%m-%dT%H:%M"))
+        S.append(round(max(s, 2), 1))
+        G.append(round(max(s, 2) * 1.28 + 2.5 + abs(math.sin(i * 0.9)) * 1.5, 1))
+        D.append(d % 360)
+    days = [start + timedelta(days=k) for k in range(7)]
+    return {"hourly": {"time": T, "wind_speed_10m": S, "wind_gusts_10m": G,
+                       "wind_direction_10m": D},
+            "daily": {"time": [d.strftime("%Y-%m-%d") for d in days],
+                      "sunrise": [d.strftime("%Y-%m-%dT08:31") for d in days],
+                      "sunset": [d.strftime("%Y-%m-%dT16:31") for d in days],
+                      "temperature_2m_max": [9, 11, 10, 8, 6, 7, 8],
+                      "temperature_2m_min": [4, 7, 8, 5, 2, 1, 3]}}
+
+
+# ---------------------------------------------------------------- rating
+def dir_class(deg):
+    if GOOD_DIRS[0] <= deg <= GOOD_DIRS[1]:
+        return "good"
+    for lo, hi in OK_DIRS:
+        if lo <= deg <= hi or lo <= deg + 360 <= hi:
+            return "ok"
+    return "offshore"
+
+
+def kite_for(kn):
+    for lo, hi, name in KITES:
+        if lo <= kn < hi:
+            return name
+    return None
+
+
+def build_days(data, now):
+    naive_now = now.replace(tzinfo=None)
+    h = data["hourly"]
+    hours = {}
+    for t, s, g, d in zip(h["time"], h["wind_speed_10m"], h["wind_gusts_10m"],
+                          h["wind_direction_10m"]):
+        if s is not None and d is not None:
+            hours[datetime.fromisoformat(t)] = (s, g if g is not None else s, d)
+
+    daily = data["daily"]
+    info = {}
+    for i, day in enumerate(daily["time"]):
+        info[day] = dict(
+            rise=datetime.fromisoformat(daily["sunrise"][i]),
+            set=datetime.fromisoformat(daily["sunset"][i]),
+            tmax=(daily.get("temperature_2m_max") or [None] * 99)[i],
+            tmin=(daily.get("temperature_2m_min") or [None] * 99)[i])
+
+    first = naive_now.date()
+    if first.isoformat() in info and naive_now > info[first.isoformat()]["set"]:
+        first += timedelta(days=1)       # it's dark: start with tomorrow
+
+    days = []
+    for n in range(DAYS_SHOWN):
+        date = first + timedelta(days=n)
+        di = info.get(date.isoformat())
+        if not di:
+            break
+        slots = []
+        for hr in range(24):
+            t = datetime(date.year, date.month, date.day, hr)
+            if t not in hours:
+                slots.append(None)
+                continue
+            s, g, d = hours[t]
+            centre = t + timedelta(minutes=30)
+            daylight = di["rise"] <= centre <= di["set"]
+            dc = dir_class(d)
+            kite = kite_for(s)
+            slots.append(dict(hour=hr, speed=s, gust=g, dir=d, dir_class=dc,
+                              daylight=daylight, kite=kite,
+                              kiteable=daylight and kite is not None and dc != "offshore"))
+        days.append(dict(date=date, slots=slots, verdict=day_verdict(slots), **di))
+    return days
+
+
+def day_verdict(slots):
+    best, run = [], []
+    for s in slots + [None]:
+        if s and s["kiteable"]:
+            run.append(s)
+        else:
+            if len(run) > len(best):
+                best = run
+            run = []
+    if len(best) >= MIN_SESSION_HOURS:
+        speeds = sorted(s["speed"] for s in best)
+        return dict(go=True, start=best[0]["hour"], end=best[-1]["hour"] + 1,
+                    kite=kite_for(speeds[len(speeds) // 2]) or best[0]["kite"],
+                    side=all(s["dir_class"] == "ok" for s in best),
+                    avg=sum(speeds) / len(speeds),
+                    dir=best[len(best) // 2]["dir"])
+    light = [s for s in slots if s and s["daylight"]]
+    if not light:
+        return dict(go=False, reason="no data")
+    if any(s["speed"] >= MIN_KN and s["dir_class"] == "offshore" for s in light):
+        return dict(go=False, reason="offshore")
+    if max(s["speed"] for s in light) >= MAX_KN:
+        return dict(go=False, reason="too strong")
+    return dict(go=False, reason="too light")
+
+
+# ---------------------------------------------------------------- drawing helpers
+def F(name, size):
+    return ImageFont.truetype(str(FONTS / name), size)
+
+
+SANS = "Inter-Regular.otf"
+SANS_M = "Inter-Medium.otf"
+SANS_SB = "Inter-SemiBold.otf"
+SANS_XB = "Inter-ExtraBold.otf"
+SERIF = "CrimsonText-Regular.ttf"
+SERIF_I = "CrimsonText-Italic.ttf"
+SERIF_SB = "CrimsonText-SemiBold.ttf"
+MONO = "AnonymousPro-Regular.ttf"
+
+
+def tw(d, s, f):
+    return d.textlength(s, font=f)
+
+
+def dashed(d, x0, y0, x1, y1, on=6, off=4, fill=DARK, width=1):
+    length = math.hypot(x1 - x0, y1 - y0)
+    n = 0.0
+    while n < length:
+        a, b = n / length, min(n + on, length) / length
+        d.line([x0 + (x1 - x0) * a, y0 + (y1 - y0) * a,
+                x0 + (x1 - x0) * b, y0 + (y1 - y0) * b], fill=fill, width=width)
+        n += on + off
+
+
+def dots(d, box, step=6, fill=MID):
+    x0, y0, x1, y1 = box
+    for y in range(int(y0) + 2, int(y1), step):
+        for x in range(int(x0) + (2 if (y // step) % 2 else 5), int(x1), step):
+            d.point((x, y), fill=fill)
+
+
+def smooth(pts, k=4):
+    """Catmull-Rom curve through the points."""
+    if len(pts) < 3:
+        return pts
+    out, P = [], [pts[0]] + pts + [pts[-1]]
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for j in range(k):
+            t = j / k
+            out.append(tuple(0.5 * (2 * p1[c] + (-p0[c] + p2[c]) * t
+                                    + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t * t
+                                    + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t ** 3)
+                             for c in (0, 1)))
+    out.append(pts[-1])
+    return out
+
+
+def arrow(d, cx, cy, deg_from, size, fill):
+    """Arrow pointing where the wind blows TO (north = up)."""
+    a = math.radians(deg_from + 180)
+    s = size / 2
+
+    def rot(pts):
+        return [(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a))
+                for x, y in pts]
+    d.line(rot([(0, s), (0, -s)]), fill=fill, width=2)
+    d.polygon(rot([(0, -s - 1), (s * 0.55, -s * 0.15), (-s * 0.55, -s * 0.15)]), fill=fill)
+
+
+def compass(deg):
+    n = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+         "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+    return n[int((deg % 360) / 22.5 + 0.5) % 16]
+
+
+def day_name(day, now, short=False):
+    if day["date"] == now.date():
+        return "Today"
+    if day["date"] == now.date() + timedelta(days=1):
+        return "Tomorrow"
+    return day["date"].strftime("%a" if short else "%A")
+
+
+# ---------------------------------------------------------------- the dashboard
+def render(data, now):
+    days = build_days(data, now)
+    img = Image.new("L", (W, H), WHITE)
+    d = ImageDraw.Draw(img)
+    M = 26
+
+    # ---- black headline band (next session)
+    band = 132
+    d.rectangle([0, 0, W, band], fill=BLACK)
+    nxt = next((day for day in days if day["verdict"]["go"]), None)
+    d.text((M, 16), SPOT_NAME.upper() + "  ·  NEXT SESSION", font=F(SANS_SB, 14), fill=MID)
+    if nxt:
+        v = nxt["verdict"]
+        d.text((M - 3, 32), day_name(nxt, now), font=F(SANS_XB, 58), fill=WHITE)
+        detail = (f"{v['start']:02d}:00 – {v['end']:02d}:00   ·   avg {v['avg']:.0f} kn "
+                  f"{compass(v['dir'])}" + ("   ·   side-shore" if v["side"] else ""))
+        d.text((M, 102), detail, font=F(SANS_M, 17), fill=LIGHT)
+        kf = F(SANS_XB, 92)
+        d.text((W - M - tw(d, v["kite"], kf), 6), v["kite"], font=kf, fill=WHITE)
+    else:
+        d.text((M - 3, 32), "Not this week", font=F(SANS_XB, 58), fill=WHITE)
+        d.text((M, 102), f"no kiteable wind in the next {len(days)} days", font=F(SANS_M, 17), fill=LIGHT)
+    upd = f"updated {now:%a %H:%M}"
+    d.text((W - M - tw(d, upd, F(SANS, 13)), 108), upd, font=F(SANS, 13), fill=MID)
+
+    # ---- chart with kite bands
+    lx0, lx1 = M + 30, W - M - 52
+    cy0, cy1 = band + 50, band + 252
+    ymax = 34
+
+    def Y(kn):
+        return cy1 - min(kn, ymax) / ymax * (cy1 - cy0)
+
+    sl = [s for day in days for s in day["slots"]]
+    N = max(len(sl), 1)
+
+    def X(i):
+        return lx0 + (i + 0.5) / N * (lx1 - lx0)
+
+    for k, (lo, hi, lab) in enumerate(KITES):
+        d.rectangle([lx0, Y(hi), lx1, Y(lo)], fill=242 if k % 2 == 0 else 232)
+        d.text((lx1 + 10, (Y(lo) + Y(min(hi, ymax))) / 2 - 11), lab, font=F(SERIF_SB, 17), fill=DARK)
+    for i, s in enumerate(sl):
+        if s and not s["daylight"]:
+            dots(d, (X(i) - 1.6, cy0, X(i) + 2, cy1), step=6, fill=MID)
+    for kn in (0, 10, 20, 30):
+        d.text((M, Y(kn) - 9), f"{kn}", font=F(MONO, 14), fill=MID)
+
+    cw = (lx1 - lx0) / max(len(days), 1)
+    for k, day in enumerate(days):
+        cx = lx0 + k * cw
+        if k:
+            d.line([cx, cy0 - 26, cx, cy1 + 8], fill=MID)
+        d.text((cx + 8, cy0 - 28), day_name(day, now), font=F(SERIF_I, 18), fill=BLACK)
+
+    pts = [(X(i), s) for i, s in enumerate(sl) if s]
+    gp = smooth([(x, Y(s["gust"])) for x, s in pts])
+    wp = smooth([(x, Y(s["speed"])) for x, s in pts])
+    for a, b in zip(gp, gp[1:]):
+        dashed(d, a[0], a[1], b[0], b[1], on=2, off=2, fill=DARK)
+    d.line(wp, fill=BLACK, width=3, joint="curve")
+    d.line([lx0, cy1, lx1, cy1], fill=BLACK)
+
+    # brackets under kiteable stretches
+    i = 0
+    while i < len(sl):
+        if sl[i] and sl[i]["kiteable"]:
+            j = i
+            while j < len(sl) and sl[j] and sl[j]["kiteable"]:
+                j += 1
+            if j - i >= MIN_SESSION_HOURS:
+                xa, xb = X(i), X(j - 1)
+                d.line([xa, cy1 + 6, xb, cy1 + 6], fill=BLACK, width=3)
+                d.line([xa, cy1 + 1, xa, cy1 + 11], fill=BLACK, width=2)
+                d.line([xb, cy1 + 1, xb, cy1 + 11], fill=BLACK, width=2)
+            i = j
+        else:
+            i += 1
+
+    # ---- day cards
+    top = cy1 + 36
+    for k, day in enumerate(days):
+        cx = lx0 + k * cw
+        v = day["verdict"]
+        light = [s for s in day["slots"] if s and s["daylight"]] or [s for s in day["slots"] if s]
+        if not light:
+            continue
+        peak = max(light, key=lambda s: s["speed"])
+        col = BLACK if v["go"] else MID
+        big = f"{peak['speed']:.0f}"
+        bf = F(SERIF_SB, 52)
+        d.text((cx + 8, top - 6), big, font=bf, fill=col)
+        bw = tw(d, big, bf)
+        d.text((cx + 12 + bw, top + 10), "kn", font=F(SERIF_I, 16), fill=DARK)
+        d.text((cx + 12 + bw, top + 28), compass(peak["dir"]), font=F(MONO, 14), fill=DARK)
+        arrow(d, cx + cw - 22, top + 26, peak["dir"], 22, col)
+        if v["go"]:
+            line = f"{v['kite']} · {v['start']:02d}–{v['end']:02d}h"
+            d.text((cx + 8, top + 62), line, font=F(SERIF_SB, 18), fill=BLACK)
+        else:
+            d.text((cx + 8, top + 62), v["reason"], font=F(SERIF_I, 18), fill=MID)
+        if day["tmax"] is not None:
+            d.text((cx + 8, top + 88), f"{day['tmax']:.0f}° / {day['tmin']:.0f}°",
+                   font=F(MONO, 14), fill=DARK)
+
+    d.line([M, H - 36, W - M, H - 36], fill=BLACK)
+    foot = "peak daylight wind  ·  dashed line = gusts  ·  bracket = kiteable  ·  dots = night"
+    if days:
+        foot = f"sunrise {days[0]['rise']:%H:%M}   sunset {days[0]['set']:%H:%M}   ·   " + foot
+    d.text((M, H - 29), foot, font=F(SERIF_I, 14), fill=DARK)
+    return img
+
+
+def main():
+    now = datetime.now(ZoneInfo(TZ))
+    if "--demo" in sys.argv:
+        data = demo_forecast(now)
+    elif "--file" in sys.argv:
+        data = json.load(open(sys.argv[sys.argv.index("--file") + 1]))
+    else:
+        data = fetch_forecast()
+    img = render(data, now)
+    SITE.mkdir(parents=True, exist_ok=True)
+    img.save(SITE / "kite.png", optimize=True)
+    img.rotate(KINDLE_ROTATE, expand=True).save(SITE / "kite-kindle.png", optimize=True)
+    print("wrote", SITE / "kite.png", "and", SITE / "kite-kindle.png")
+
+
+if __name__ == "__main__":
+    main()
