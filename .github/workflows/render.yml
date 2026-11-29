@@ -1,0 +1,56 @@
+name: Render kite forecast
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # every hour, at :17
+  workflow_dispatch:           # lets you run it by hand from the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - run: python render.py
+
+      - run: cp index.html site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      # GitHub pauses scheduled jobs after 60 days without commits.
+      # A tiny commit once a week keeps the hourly refresh alive.
+      - name: Weekly keep-alive
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%u%H)" = "103" ]; then
+            date -u > keepalive.txt
+            git config user.name "kite-bot"
+            git config user.email "kite-bot@users.noreply.github.com"
+            git add keepalive.txt
+            git commit -m "keep-alive" && git push || true
+          fi
