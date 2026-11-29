@@ -49,7 +49,7 @@ def fetch_forecast():
         f"?latitude={LAT}&longitude={LON}"
         "&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m"
         "&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min"
-        "&models=knmi_seamless&wind_speed_unit=kn"
+        "&models=knmi_seamless&wind_speed_unit=kn&cell_selection=sea"
         f"&timezone={TZ.replace('/', '%2F')}&forecast_days=7"
     )
     last_err = None
