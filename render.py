@@ -28,9 +28,17 @@ GOOD_DIRS = (200, 340)               # SSW .. NNW: side-on to onshore
 OK_DIRS = [(170, 200), (340, 370)]   # S and N: side-shore (370 = 10 deg)
 # Anything else (NNE .. SSE) is offshore: never kiteable.
 
-# Kite per average wind speed (knots), twin-tip. First match wins.
-KITES = [(14, 18, "13m"), (18, 22, "11m"), (22, 26, "9m"), (26, 33, "8m")]
-MIN_KN, MAX_KN = KITES[0][0], KITES[-1][1]
+# Kite per "effective" wind (knots), twin-tip. First match wins.
+# Effective wind = average + GUST_WEIGHT x (gust - average), so a gusty
+# 18 kn gusting 27 counts as ~22 kn and gets the 11m, not the 13m.
+KITES = [
+    (14, 18, "13m", "Duotone Evo D/Lab"),
+    (18, 22, "11m", "North Reach Ultra"),
+    (22, 26, "9m", "North Orbit"),
+    (26, 33, "8m", "North Orbit"),
+]
+GUST_WEIGHT = 0.4
+MIN_KN, MAX_KN = KITES[0][0], KITES[-1][1]   # MIN applies to the average wind
 MIN_SESSION_HOURS = 2                # a "go" day needs this many kiteable hours in a row
 DAYS_SHOWN = 5
 
@@ -99,11 +107,19 @@ def dir_class(deg):
     return "offshore"
 
 
+def effective(speed, gust):
+    return speed + GUST_WEIGHT * max(gust - speed, 0)
+
+
 def kite_for(kn):
-    for lo, hi, name in KITES:
+    for lo, hi, size, _ in KITES:
         if lo <= kn < hi:
-            return name
+            return size
     return None
+
+
+def kite_name(size):
+    return next((name for _, _, sz, name in KITES if sz == size), "")
 
 
 def build_days(data, now):
@@ -144,8 +160,9 @@ def build_days(data, now):
             centre = t + timedelta(minutes=30)
             daylight = di["rise"] <= centre <= di["set"]
             dc = dir_class(d)
-            kite = kite_for(s)
-            slots.append(dict(hour=hr, speed=s, gust=g, dir=d, dir_class=dc,
+            eff = effective(s, g)
+            kite = kite_for(eff) if s >= MIN_KN else None
+            slots.append(dict(hour=hr, speed=s, gust=g, eff=eff, dir=d, dir_class=dc,
                               daylight=daylight, kite=kite,
                               kiteable=daylight and kite is not None and dc != "offshore"))
         days.append(dict(date=date, slots=slots, verdict=day_verdict(slots), **di))
@@ -163,8 +180,9 @@ def day_verdict(slots):
             run = []
     if len(best) >= MIN_SESSION_HOURS:
         speeds = sorted(s["speed"] for s in best)
+        effs = sorted(s["eff"] for s in best)
         return dict(go=True, start=best[0]["hour"], end=best[-1]["hour"] + 1,
-                    kite=kite_for(speeds[len(speeds) // 2]) or best[0]["kite"],
+                    kite=kite_for(effs[len(effs) // 2]) or best[0]["kite"],
                     side=all(s["dir_class"] == "ok" for s in best),
                     avg=sum(speeds) / len(speeds),
                     dir=best[len(best) // 2]["dir"])
@@ -173,7 +191,7 @@ def day_verdict(slots):
         return dict(go=False, reason="no data")
     if any(s["speed"] >= MIN_KN and s["dir_class"] == "offshore" for s in light):
         return dict(go=False, reason="offshore")
-    if max(s["speed"] for s in light) >= MAX_KN:
+    if any(s["speed"] >= MIN_KN and s["eff"] >= MAX_KN for s in light):
         return dict(go=False, reason="too strong")
     return dict(go=False, reason="too light")
 
@@ -269,19 +287,22 @@ def render(data, now):
     d.rectangle([0, 0, W, band], fill=BLACK)
     nxt = next((day for day in days if day["verdict"]["go"]), None)
     d.text((M, 16), SPOT_NAME.upper() + "  ·  NEXT SESSION", font=F(SANS_SB, 14), fill=MID)
+    upd = f"updated {now:%a %H:%M}"
+    d.text((W - M - tw(d, upd, F(SANS, 13)), 16), upd, font=F(SANS, 13), fill=MID)
     if nxt:
         v = nxt["verdict"]
         d.text((M - 3, 32), day_name(nxt, now), font=F(SANS_XB, 58), fill=WHITE)
         detail = (f"{v['start']:02d}:00 – {v['end']:02d}:00   ·   avg {v['avg']:.0f} kn "
                   f"{compass(v['dir'])}" + ("   ·   side-shore" if v["side"] else ""))
         d.text((M, 102), detail, font=F(SANS_M, 17), fill=LIGHT)
-        kf = F(SANS_XB, 92)
-        d.text((W - M - tw(d, v["kite"], kf), 6), v["kite"], font=kf, fill=WHITE)
+        kf = F(SANS_XB, 84)
+        d.text((W - M - tw(d, v["kite"], kf), 18), v["kite"], font=kf, fill=WHITE)
+        name = kite_name(v["kite"])
+        nf = F(SANS_M, 17)
+        d.text((W - M - tw(d, name, nf), 102), name, font=nf, fill=LIGHT)
     else:
         d.text((M - 3, 32), "Not this week", font=F(SANS_XB, 58), fill=WHITE)
         d.text((M, 102), f"no kiteable wind in the next {len(days)} days", font=F(SANS_M, 17), fill=LIGHT)
-    upd = f"updated {now:%a %H:%M}"
-    d.text((W - M - tw(d, upd, F(SANS, 13)), 108), upd, font=F(SANS, 13), fill=MID)
 
     # ---- chart with kite bands
     lx0, lx1 = M + 30, W - M - 52
@@ -297,7 +318,7 @@ def render(data, now):
     def X(i):
         return lx0 + (i + 0.5) / N * (lx1 - lx0)
 
-    for k, (lo, hi, lab) in enumerate(KITES):
+    for k, (lo, hi, lab, _) in enumerate(KITES):
         d.rectangle([lx0, Y(hi), lx1, Y(lo)], fill=242 if k % 2 == 0 else 232)
         d.text((lx1 + 10, (Y(lo) + Y(min(hi, ymax))) / 2 - 11), lab, font=F(SERIF_SB, 17), fill=DARK)
     for i, s in enumerate(sl):
@@ -357,10 +378,11 @@ def render(data, now):
         if v["go"]:
             line = f"{v['kite']} · {v['start']:02d}–{v['end']:02d}h"
             d.text((cx + 8, top + 62), line, font=F(SERIF_SB, 18), fill=BLACK)
+            d.text((cx + 8, top + 85), kite_name(v["kite"]), font=F(SERIF_I, 15), fill=DARK)
         else:
             d.text((cx + 8, top + 62), v["reason"], font=F(SERIF_I, 18), fill=MID)
         if day["tmax"] is not None:
-            d.text((cx + 8, top + 88), f"{day['tmax']:.0f}° / {day['tmin']:.0f}°",
+            d.text((cx + 8, top + 110), f"{day['tmax']:.0f}° / {day['tmin']:.0f}°",
                    font=F(MONO, 14), fill=DARK)
 
     d.line([M, H - 36, W - M, H - 36], fill=BLACK)
