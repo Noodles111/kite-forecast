@@ -276,37 +276,54 @@ def day_name(day, now, short=False):
 
 
 # ---------------------------------------------------------------- the dashboard
-def render(data, now):
-    days = build_days(data, now)
-    img = Image.new("L", (W, H), WHITE)
-    d = ImageDraw.Draw(img)
-    M = 26
+STYLE = "clear"   # "clear", "big" or "glance"
 
-    # ---- black headline band (next session)
-    band = 132
+# Darker greys read better on the Kindle's e-ink than the light ones used on screen.
+INK, INK2, INK3 = 0, 45, 95
+
+
+def short_reason(v):
+    return v["reason"]
+
+
+def draw_band(d, days, now, M, band):
     d.rectangle([0, 0, W, band], fill=BLACK)
     nxt = next((day for day in days if day["verdict"]["go"]), None)
-    d.text((M, 16), SPOT_NAME.upper() + "  ·  NEXT SESSION", font=F(SANS_SB, 14), fill=MID)
+    d.text((M, 12), SPOT_NAME.upper() + "  ·  NEXT SESSION", font=F(SANS_SB, 17), fill=LIGHT)
     upd = f"updated {now:%a %H:%M}"
-    d.text((W - M - tw(d, upd, F(SANS, 13)), 16), upd, font=F(SANS, 13), fill=MID)
+    uf = F(SANS_M, 17)
+    d.text((W - M - tw(d, upd, uf), 12), upd, font=uf, fill=LIGHT)
+    # sunrise / sunset for the first day shown, centred in the top line
+    if days:
+        sun = f"{days[0]['rise']:%H:%M}  –  {days[0]['set']:%H:%M}"
+        sx = W / 2 - (tw(d, sun, uf) + 26) / 2 + 40
+        cxs, cys = sx + 8, 23
+        d.ellipse([cxs - 5, cys - 5, cxs + 5, cys + 5], fill=LIGHT)
+        for a in range(0, 360, 45):
+            r = math.radians(a)
+            d.line([cxs + 7.5 * math.cos(r), cys + 7.5 * math.sin(r),
+                    cxs + 10 * math.cos(r), cys + 10 * math.sin(r)], fill=LIGHT, width=2)
+        d.text((sx + 24, 12), sun, font=uf, fill=LIGHT)
     if nxt:
         v = nxt["verdict"]
-        d.text((M - 3, 32), day_name(nxt, now), font=F(SANS_XB, 58), fill=WHITE)
-        detail = (f"{v['start']:02d}:00 – {v['end']:02d}:00   ·   avg {v['avg']:.0f} kn "
-                  f"{compass(v['dir'])}" + ("   ·   side-shore" if v["side"] else ""))
-        d.text((M, 102), detail, font=F(SANS_M, 17), fill=LIGHT)
+        d.text((M - 3, 34), day_name(nxt, now), font=F(SANS_XB, 60), fill=WHITE)
+        detail = (f"{v['start']:02d}–{v['end']:02d}h  ·  {v['avg']:.0f} kn {compass(v['dir'])}"
+                  + ("  ·  side-shore" if v["side"] else ""))
+        d.text((M, band - 34), detail, font=F(SANS_SB, 22), fill=WHITE)
         kf = F(SANS_XB, 84)
-        d.text((W - M - tw(d, v["kite"], kf), 18), v["kite"], font=kf, fill=WHITE)
+        d.text((W - M - tw(d, v["kite"], kf), 26), v["kite"], font=kf, fill=WHITE)
         name = kite_name(v["kite"])
-        nf = F(SANS_M, 17)
-        d.text((W - M - tw(d, name, nf), 102), name, font=nf, fill=LIGHT)
+        nf = F(SANS_SB, 20)
+        d.text((W - M - tw(d, name, nf), band - 32), name, font=nf, fill=WHITE)
     else:
-        d.text((M - 3, 32), "Not this week", font=F(SANS_XB, 58), fill=WHITE)
-        d.text((M, 102), f"no kiteable wind in the next {len(days)} days", font=F(SANS_M, 17), fill=LIGHT)
+        d.text((M - 3, 34), "Not this week", font=F(SANS_XB, 60), fill=WHITE)
+        d.text((M, band - 34), f"no kiteable wind in the next {len(days)} days",
+               font=F(SANS_SB, 22), fill=WHITE)
 
-    # ---- chart with kite bands
-    lx0, lx1 = M + 30, W - M - 52
-    cy0, cy1 = band + 50, band + 252
+
+def draw_chart(d, days, now, M, top, bottom):
+    lx0, lx1 = M + 34, W - M
+    cy0, cy1 = top + 34, bottom
     ymax = 34
 
     def Y(kn):
@@ -318,31 +335,26 @@ def render(data, now):
     def X(i):
         return lx0 + (i + 0.5) / N * (lx1 - lx0)
 
-    for k, (lo, hi, lab, _) in enumerate(KITES):
-        d.rectangle([lx0, Y(hi), lx1, Y(lo)], fill=242 if k % 2 == 0 else 232)
-        d.text((lx1 + 10, (Y(lo) + Y(min(hi, ymax))) / 2 - 11), lab, font=F(SERIF_SB, 17), fill=DARK)
+    # light shading for the kiteable wind range
+    d.rectangle([lx0, Y(min(MAX_KN, ymax)), lx1, Y(MIN_KN)], fill=232)
     for i, s in enumerate(sl):
         if s and not s["daylight"]:
-            dots(d, (X(i) - 1.6, cy0, X(i) + 2, cy1), step=6, fill=MID)
-    for kn in (0, 10, 20, 30):
-        d.text((M, Y(kn) - 9), f"{kn}", font=F(MONO, 14), fill=MID)
-
+            dots(d, (X(i) - 1.6, cy0, X(i) + 2, cy1), step=5, fill=INK3)
+    for kn in (10, 20, 30):
+        d.text((M, Y(kn) - 11), f"{kn}", font=F(SANS_M, 18), fill=INK2)
     cw = (lx1 - lx0) / max(len(days), 1)
     for k, day in enumerate(days):
         cx = lx0 + k * cw
         if k:
-            d.line([cx, cy0 - 26, cx, cy1 + 8], fill=MID)
-        d.text((cx + 8, cy0 - 28), day_name(day, now), font=F(SERIF_I, 18), fill=BLACK)
-
+            d.line([cx, cy0 - 32, cx, cy1 + 10], fill=INK3, width=2)
+        d.text((cx + 6, cy0 - 33), day_name(day, now, short=True), font=F(SANS_SB, 21), fill=INK)
     pts = [(X(i), s) for i, s in enumerate(sl) if s]
     gp = smooth([(x, Y(s["gust"])) for x, s in pts])
     wp = smooth([(x, Y(s["speed"])) for x, s in pts])
     for a, b in zip(gp, gp[1:]):
-        dashed(d, a[0], a[1], b[0], b[1], on=2, off=2, fill=DARK)
-    d.line(wp, fill=BLACK, width=3, joint="curve")
-    d.line([lx0, cy1, lx1, cy1], fill=BLACK)
-
-    # brackets under kiteable stretches
+        dashed(d, a[0], a[1], b[0], b[1], on=3, off=2, fill=INK2, width=2)
+    d.line(wp, fill=BLACK, width=4, joint="curve")
+    d.line([lx0, cy1, lx1, cy1], fill=BLACK, width=2)
     i = 0
     while i < len(sl):
         if sl[i] and sl[i]["kiteable"]:
@@ -351,15 +363,16 @@ def render(data, now):
                 j += 1
             if j - i >= MIN_SESSION_HOURS:
                 xa, xb = X(i), X(j - 1)
-                d.line([xa, cy1 + 6, xb, cy1 + 6], fill=BLACK, width=3)
-                d.line([xa, cy1 + 1, xa, cy1 + 11], fill=BLACK, width=2)
-                d.line([xb, cy1 + 1, xb, cy1 + 11], fill=BLACK, width=2)
+                d.line([xa, cy1 + 7, xb, cy1 + 7], fill=BLACK, width=4)
+                d.line([xa, cy1 + 1, xa, cy1 + 13], fill=BLACK, width=3)
+                d.line([xb, cy1 + 1, xb, cy1 + 13], fill=BLACK, width=3)
             i = j
         else:
             i += 1
+    return lx0, cw
 
-    # ---- day cards
-    top = cy1 + 36
+
+def draw_cards(d, days, lx0, cw, top, big):
     for k, day in enumerate(days):
         cx = lx0 + k * cw
         v = day["verdict"]
@@ -367,29 +380,75 @@ def render(data, now):
         if not light:
             continue
         peak = max(light, key=lambda s: s["speed"])
-        col = BLACK if v["go"] else MID
-        big = f"{peak['speed']:.0f}"
-        bf = F(SERIF_SB, 52)
-        d.text((cx + 8, top - 6), big, font=bf, fill=col)
-        bw = tw(d, big, bf)
-        d.text((cx + 12 + bw, top + 10), "kn", font=F(SERIF_I, 16), fill=DARK)
-        d.text((cx + 12 + bw, top + 28), compass(peak["dir"]), font=F(MONO, 14), fill=DARK)
-        arrow(d, cx + cw - 22, top + 26, peak["dir"], 22, col)
+        col = BLACK if v["go"] else INK3
+        num = f"{peak['speed']:.0f}"
+        bf = F(SERIF_SB, 60 if big else 54)
+        d.text((cx + 4, top - 10), num, font=bf, fill=col)
+        bw = tw(d, num, bf)
+        d.text((cx + 8 + bw, top + 6), "kn", font=F(SANS_M, 17), fill=INK2)
+        # direction: small arrow with the compass point right next to it
+        arrow(d, cx + 18 + bw, top + 39, peak["dir"], 20, col)
+        d.text((cx + 33 + bw, top + 28), compass(peak["dir"]), font=F(SANS_SB, 17), fill=INK)
+        y = top + (78 if big else 66)
         if v["go"]:
-            line = f"{v['kite']} · {v['start']:02d}–{v['end']:02d}h"
-            d.text((cx + 8, top + 62), line, font=F(SERIF_SB, 18), fill=BLACK)
-            d.text((cx + 8, top + 85), kite_name(v["kite"]), font=F(SERIF_I, 15), fill=DARK)
+            d.text((cx + 4, y), f"GO  {v['start']:02d}–{v['end']:02d}h",
+                   font=F(SANS_XB, 22 if big else 21), fill=BLACK)
         else:
-            d.text((cx + 8, top + 62), v["reason"], font=F(SERIF_I, 18), fill=MID)
+            d.text((cx + 4, y), v["reason"], font=F(SANS_M, 19), fill=INK3)
         if day["tmax"] is not None:
-            d.text((cx + 8, top + 110), f"{day['tmax']:.0f}° / {day['tmin']:.0f}°",
-                   font=F(MONO, 14), fill=DARK)
+            d.text((cx + 4, y + (40 if big else 32)), f"{day['tmax']:.0f}° / {day['tmin']:.0f}°",
+                   font=F(SANS_M, 17), fill=INK2)
 
-    d.line([M, H - 36, W - M, H - 36], fill=BLACK)
-    foot = "peak daylight wind  ·  dashed line = gusts  ·  bracket = kiteable  ·  dots = night"
-    if days:
-        foot = f"sunrise {days[0]['rise']:%H:%M}   sunset {days[0]['set']:%H:%M}   ·   " + foot
-    d.text((M, H - 29), foot, font=F(SERIF_I, 14), fill=DARK)
+
+def draw_glance(d, days, now, M, top):
+    """No chart: one big row per day."""
+    rows = days[:5]
+    rh = (H - top - 8) / len(rows)
+    for k, day in enumerate(rows):
+        y = top + k * rh
+        v = day["verdict"]
+        light = [s for s in day["slots"] if s and s["daylight"]] or [s for s in day["slots"] if s]
+        peak = max(light, key=lambda s: s["speed"])
+        if k:
+            d.line([M, y, W - M, y], fill=LIGHT, width=2)
+        col = BLACK if v["go"] else INK3
+        label = "Today" if day["date"] == now.date() else day["date"].strftime("%a")
+        d.text((M, y + rh / 2 - 17), label, font=F(SANS_XB, 28), fill=col)
+        # wind
+        num = f"{peak['speed']:.0f}"
+        nf = F(SANS_XB, 40)
+        x = 190
+        d.text((x, y + rh / 2 - 26), num, font=nf, fill=col)
+        nw = tw(d, num, nf)
+        d.text((x + nw + 6, y + rh / 2 - 18), f"kn  gust {peak['gust']:.0f}", font=F(SANS_M, 18), fill=INK2)
+        d.text((x + nw + 6, y + rh / 2 + 2), compass(peak["dir"]), font=F(SANS_SB, 18), fill=INK)
+        arrow(d, 440, y + rh / 2, peak["dir"], 30, col)
+        # verdict
+        if v["go"]:
+            d.rounded_rectangle([490, y + 10, W - M, y + rh - 10], radius=8, fill=BLACK)
+            d.text((506, y + rh / 2 - 26), f"{v['kite']}  {v['start']:02d}–{v['end']:02d}h",
+                   font=F(SANS_XB, 26), fill=WHITE)
+            d.text((506, y + rh / 2 + 4), kite_name(v["kite"]), font=F(SANS_M, 17), fill=LIGHT)
+        else:
+            d.text((506, y + rh / 2 - 13), v["reason"], font=F(SANS_M, 22), fill=INK3)
+
+
+def render(data, now, style=None):
+    style = style or STYLE
+    days = build_days(data, now)
+    img = Image.new("L", (W, H), WHITE)
+    d = ImageDraw.Draw(img)
+    M = 22
+    band = 140
+    draw_band(d, days, now, M, band)
+    if style == "glance":
+        draw_glance(d, days, now, M, band + 4)
+    elif style == "big":
+        lx0, cw = draw_chart(d, days, now, M, band + 10, band + 210)
+        draw_cards(d, days, lx0, cw, band + 250, big=True)
+    else:
+        lx0, cw = draw_chart(d, days, now, M, band + 10, band + 260)
+        draw_cards(d, days, lx0, cw, band + 292, big=False)
     return img
 
 
