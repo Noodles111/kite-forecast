@@ -33,7 +33,7 @@ jobs:
 
       - run: python render.py
 
-      - run: cp index.html site/index.html
+      - run: cp index.html coach.html coach-icon.png coach-sw.js quiver-3d.js site/
 
       - uses: actions/upload-pages-artifact@v3
         with:
