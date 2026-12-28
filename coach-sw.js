@@ -1,5 +1,5 @@
 // Keeps the app opening without signal. Forecasts are never cached here.
-const C='quiver-4',MINE=/\/(coach(\.html|-icon\.png)|quiver-3d\.js)$/;
+const C='quiver-5',MINE=/\/(coach(\.html|-icon\.png)|quiver-3d\.js)$/;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['coach.html','coach-icon.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||!MINE.test(u.pathname))return;
