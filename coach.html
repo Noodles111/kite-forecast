@@ -79,13 +79,14 @@ nav .dot:after{content:"";position:absolute;top:6px;left:calc(50% + 11px);width:
 /* tricks */
 .tk{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:62px}.tk{overflow:hidden}.tk>button:first-child{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:62px;line-height:1.25;font-size:14px;color:var(--tx2)}.tk b{display:block;font-size:17px;font-weight:700;letter-spacing:-.015em;color:var(--tx)}.tk .dimmed b{color:var(--tx2)}.tk .ib{justify-self:end}
 .ico{display:grid;place-items:center;width:28px;height:28px;color:var(--deep)}.ico:empty{border:3px solid var(--line);border-radius:50%;width:24px;height:24px;margin-left:2px}.tk .ib{color:var(--tx2)}.add{min-height:44px;display:flex;align-items:center;justify-self:end;font-size:15px;font-weight:700}.add:before{content:none}.add{position:relative;isolation:isolate;padding:0 15px}.add:after{content:"";position:absolute;z-index:-1;inset:5px 0;border-radius:17px;background:var(--fill)}.add:active{opacity:.6}
-.famh{display:grid;grid-template-columns:1fr auto 44px 18px;gap:10px;align-items:center;width:100%;min-height:60px}.famh b{font-size:17px;font-weight:700;letter-spacing:-.015em}.famh .cnt{font-size:14px;text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}.famh svg{color:var(--tx2);transition:transform .3s var(--ease)}.open>.famh svg{transform:rotate(90deg)}.pips{display:flex;gap:4px}.pips i{width:9px;height:9px;border-radius:50%;background:var(--line)}.pips .ok{background:var(--tx)}.pips .on{background:var(--go)}
+.famh{display:grid;grid-template-columns:1fr auto 18px;gap:10px;align-items:center;width:100%;min-height:60px}.famh b{font-size:17px;font-weight:700;letter-spacing:-.015em}.famh .cnt{font-size:14px;text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}.famh svg{color:var(--tx2);transition:transform .3s var(--ease)}.open>.famh svg{transform:rotate(90deg)}.pips{display:flex;gap:4px}.pips i{width:9px;height:9px;border-radius:50%;background:var(--line)}.pips .ok{background:var(--tx)}.pips .on{background:var(--go)}
 .famb{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .34s var(--ease),visibility 0s .34s}.open>.famb{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .34s var(--ease)}.famb>div{overflow:hidden}.famb .tk{border-top:1px solid var(--line)}.famb>div>:last-child{margin-bottom:12px}
 #menu{position:absolute;z-index:8;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 12px max(calc(var(--bot) - 6px),12px)}.scrim{position:absolute;inset:0;background:#0009}.mbox,.mx{position:relative}.mbox{overflow:hidden;border-radius:24px;background:var(--bg);text-align:center}.mbox p{padding:14px;font-size:14px;font-weight:600;color:var(--tx2)}.mbox button{display:block;width:100%;min-height:58px;border-top:1px solid var(--line);font-size:18px;font-weight:600;text-align:center}.mbox button:active{background:var(--fill)}.mbox .bad{color:var(--bad)}#menu .mx{background:var(--bg)}
 .grp{margin:26px 0 2px}.grp:first-child{margin-top:18px}
 .ring{display:block;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:4}
 .st{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;line-height:1.35}.st>i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--fill);font-style:normal;font-size:14px;font-weight:700}.st>span{padding-top:3px}.st.now>i{background:var(--go);color:var(--ink)}.st.now>span{font-weight:700}.st.done{color:var(--tx2)}.st.done>i{background:var(--tx);color:var(--bg)}.st small{display:block;margin-top:2px;font-size:14px;font-weight:600;color:var(--deep)}
 .note{padding:14px 16px;border-radius:20px;background:var(--note);color:#fff;line-height:1.35}.note b{display:block;margin-bottom:3px;font-size:17px}.note em{font-style:normal;font-weight:700;color:#ff9166}.warn{display:flex;gap:12px;margin-top:14px;padding:14px 16px;border-radius:20px;background:color-mix(in srgb,var(--go) 16%,var(--bg));font-weight:600}.warn svg{flex:none;margin-top:2px;color:var(--deep)}
+.vid{position:relative;display:block;aspect-ratio:16/9;margin-top:4px;border-radius:20px;overflow:hidden;background:var(--fill)}.vid img{width:100%;height:100%;object-fit:cover}.vid span{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:22px;background:var(--go);color:var(--ink);font-weight:700}
 details{line-height:1.4}summary{display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 0;list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary b{flex:1;line-height:1.25}summary span{font-size:14px;color:var(--tx2)}summary svg{flex:none;color:var(--tx2);transition:transform .25s var(--ease)}details[open] summary svg{transform:rotate(90deg)}details p{padding:0 26px 14px 0;color:var(--tx2)}details[open] p{animation:rise .25s var(--ease)}
 .nm{position:relative;z-index:2;pointer-events:none}.nm h1{font-size:34px}.hero .btn{margin-top:18px;text-decoration:none}
 .s3{position:relative;height:clamp(235px,36vh,340px);margin:14px 0 0;border-radius:22px;overflow:hidden;background:#121416;color:#fff}.s3b{position:absolute;inset:0;opacity:0;transition:opacity .5s}.s3.on .s3b{opacity:1}.s3m{color:#c3c9ce!important;position:absolute;left:20px;right:20px;top:55%;margin:0!important;text-align:center;font-size:15px!important}
@@ -248,16 +249,135 @@ T("lbo","Kiteloop board off",5,5,8,"strong","loop boardoff",["jump", {"h": 17, "
 T("dloop","Double kiteloop",5,5,10,"strong","mega",["jump", {"h": 20, "loop": "mega"}],
  ["Use a small, fast kite in strong, steady wind and ride at full speed.", "Send hard and take off as high as you can.", "Pull fully on your back hand and hold it through the first loop.", "Keep the same pull on as the kite comes over the top, straight into the second loop.", "Let the kite climb above you, then steer forward and land downwind."],
  ["Starting too low to finish both loops.", "Easing off between the loops."],"One of the riskiest moves in kiting. Get a coach, wear a helmet and impact vest, and have a safety boat or partner.");
-const FAMILIES=[["Transitions","slide toe jt dlt jtd".split(' ')],
- ["Jumps","pop jump kick".split(' ')],
- ["Backrolls","backroll sbt bt dbr btd".split(' ')],
- ["Frontrolls","frontroll ft dfr".split(' ')],
- ["Hand drags","hd hdb dark".split(' ')],
- ["Grabs","tail nose indy stale brg".split(' ')],
- ["Board-offs","onefoot boardoff brbo tictac".split(' ')],
+/* ---- the rest of the twin-tip catalogue: a line on what it is, what to learn first, and the tutorial. No drawn steps or animation. */
+const L=(id,name,group,level,jump,cond,needs,anim,desc,vid,solo)=>{T(id,name,group,level,jump,cond,needs,anim,[],[]);Object.assign(TRICKS.at(-1),{lite:1,desc,vid,solo})};
+L('spth','Toe to heel spray',0,2,0,'any flat','toe',["ground",{}],'A hard carve from toeside to heelside that throws up a wall of spray.','Ar4S2UX3xTI');
+L('spht','Heel to toe spray',0,2,0,'any flat','toe',["ground",{}],'A hard carve from heelside to toeside that throws up a wall of spray.','MRStLCtz5LY');
+L('bstart','Beach start',0,1,0,'any','',["ground",{}],'Start from the shallows by stepping onto the board as the kite pulls.','aqR3wByLpmw',1);
+L('jstart','Jump start',0,3,0,'any','bstart jump',["ground",{}],'Start by jumping onto the water from the beach.','odnC-RISv3k',1);
+L('rstart','Running beach start',0,3,0,'any','bstart',["ground",{}],'Run along the beach with the board and start without stopping.','XKAT_ORBrvw',1);
+L('rblind','Riding blind',0,3,0,'flat','toe',["ground",{}],'Ride with your back to the kite.','Fm35CB7Z3vc');
+L('bodys','Bodyslide',0,3,0,'flat','hd',["ground",{}],'Slide along the water on your body.','AjMyZ55pVTY');
+L('lizard','Lizard slide',0,4,0,'flat','bodys',["ground",{}],'','JVFyfMBBB6k');
+L('barefoot','Barefoot',0,4,0,'flat','',["ground",{}],'Ride on your bare feet, without the board.','XL8KZw24zCw');
+L('hbt','Half backroll transition',2,2,2,'flat any','jt',["jump",{"h":12,"trans":1}],'Turn half way round in the air and ride off the other way.','e8hY59JFnVM');
+L('oft','One foot transition',2,3,3,'any','jt',["jump",{"h":12,"trans":1,"foot":1}],'A jump transition with one foot out of the strap.','LT4J9hqF3Vk');
+L('ofdt','One foot drag transition',0,3,0,'flat','ofd slide',["ground",{"trans":1}],'Drag one foot in the water while you change direction.','lwSp4t9ctDY');
+L('ftt','Frontroll to toeside transition',2,3,2,'flat any','ft toe',["jump",{"h":12,"roll":-1,"trans":1}],'A frontroll transition that lands on your toeside edge.','Fuv_A99YFjI');
+L('fot','Frontroll one foot transition',2,4,4,'any strong','ft oft',["jump",{"h":12,"roll":-1,"trans":1,"foot":1}],'A frontroll transition with one foot out.','tQiewcrE4qc');
+L('ibt','Inverted backroll transition',2,4,3,'flat any','bt',["jump",{"h":12,"roll":1,"trans":1}],'A backroll transition tipped right over, board above your head.','LtLgDt466WU');
+L('ibto','Inverted backroll one foot transition',2,5,4,'any strong','ibt oft',["jump",{"h":12,"roll":1,"trans":1,"foot":1}],'An inverted backroll transition with one foot out.','dmOnS8-JBk0');
+L('dbt','Double backroll transition',2,4,4,'any strong','bt dbr',["jump",{"h":12,"roll":2,"trans":1}],'Two backrolls, then ride off the other way.','gqCciH931KE');
+L('dhc','Double halfcab transition',2,4,3,'any flat','hbt',["jump",{"h":12,"trans":1}],'','OsVwBPpsopc');
+L('bot','Board off transition',4,5,6,'strong','boardoff jt',["jump",{"h":16,"off":1,"trans":1}],'A board off while you change direction.','oPGM-ryAAlI');
+L('ttbt','Tic tac board off transition',4,5,7,'strong','bot tictac',["jump",{"h":17,"off":1,"trans":1}],'A tic tac while you change direction.','');
+L('ptoe','Pop to toeside',1,2,0,'any flat','pop toe',["jump",{"h":5}],'A small pop that lands on your toeside edge.','wLufDJ3moVQ');
+L('bjump','Beach jump',1,5,4,'any','jump',["jump",{"h":12}],'A jump that starts from the beach.','WKgr9dPGNY4',1);
+L('b2t','Backroll to toeside',2,3,2,'any flat','backroll toe',["jump",{"h":12,"roll":1}],'A backroll that lands on your toeside edge.','lfrtxse9yK0');
+L('bbar','Backroll barspin',2,4,3,'flat any','backroll',["jump",{"h":12,"roll":1}],'Spin the bar during a backroll.','cd_ZDOGfpo8');
+L('ftoe','Toeside frontroll',2,3,2,'any flat','frontroll toe',["jump",{"h":12,"roll":-1}],'A frontroll that starts from your toeside edge.','1z5r1rGyAYE');
+L('fri','Inverted frontroll',2,4,3,'any strong','frontroll',["jump",{"h":12,"roll":-1}],'A frontroll tipped right over, board above your head.','nNxoqe_1Sf4');
+L('frig','Inverted frontroll with grab',3,4,4,'any strong','fri frg',["jump",{"h":12,"roll":-1,"grab":0.1}],'An inverted frontroll with a board grab.','heky1RJCgeU');
+L('frio','Inverted frontroll one foot',2,5,4,'any strong','fri onefoot',["jump",{"h":12,"roll":-1,"foot":1}],'An inverted frontroll with one foot out.','IBxgs8kEOMQ');
+L('fnoh','No-hand frontroll',2,4,3,'any strong','frontroll',["jump",{"h":12,"roll":-1}],'A frontroll with both hands off the bar.','1oidL8vGwBU');
+L('tfr','Triple frontroll',2,5,6,'strong','dfr',["jump",{"h":15,"roll":-3}],'Three frontrolls in one jump.','WN4WbWzIPpg');
+L('frant','Frantrum',2,4,3,'any strong','frontroll',["jump",{"h":12,"roll":-1}],'','8t1mNNscYMw');
+L('ofd','One foot drag',0,2,0,'flat light','hd',["ground",{}],'Drag one foot in the water while you ride.','BkRl4Eh-GS0');
+L('hdr','Hand drag backroll',0,3,0,'flat','hd backroll',["jump",{"h":5,"roll":1}],'A low backroll around the hand you drag in the water.','PrJTJu02fIc');
+L('frhd','Frontroll hand drag',0,4,0,'flat','hd frontroll',["jump",{"h":5,"roll":-1}],'A low frontroll with a hand in the water.','bvqLJzHKtR4');
+L('ds1','Darkslide one foot',0,5,0,'flat','dark onefoot',["ground",{}],'A darkslide with one foot out of the strap.','8Tz7kOvnJPQ');
+L('crail','Crail glide',0,3,0,'flat','hd',["ground",{}],'A low glide holding a crail grab.','h1UymzP29qI');
+L('mute','Mute glide to toeside',0,3,0,'flat','toe',["ground",{}],'A low glide holding a mute grab, landing toeside.','1W3UOwmDFjM');
+L('pgrab','Pop to grab',3,2,1,'any flat','pop',["jump",{"h":6,"grab":0.1}],'A small pop with a quick board grab.','buw5sN5QLQ4');
+L('seat','Seatbelt grab',3,3,3,'any strong','indy',["jump",{"h":12,"grab":0.3}],'Reach across with your back hand and grab between the nose and your front foot.','');
+L('table','Tabletop',3,3,3,'any strong','jump',["jump",{"h":12}],'Lay the board out flat beside you at the top of the jump.','gNNSaMFJHMk');
+L('dead','Deadman',3,4,4,'any strong','jump',["jump",{"h":14}],'Hang upside down from the harness with your hands off the bar.','JXePlG9sOQw');
+L('ofng','One foot, no grab',3,4,4,'strong','onefoot',["jump",{"h":14,"foot":1}],'A one-footer without holding the board.','vR3yMbo8H2U');
+L('frg','Frontroll with grab',3,4,4,'any strong','frontroll indy',["jump",{"h":14,"roll":-1,"grab":0.1}],'A frontroll with a board grab.','qIWzp0_Vkdw');
+L('tfg','Tail grab frontroll',3,4,4,'any strong','frontroll tail',["jump",{"h":14,"roll":-1,"grab":-1}],'A frontroll with a tail grab.','QP0vRGduyiI');
+L('sfg','Stalefish frontroll',3,4,4,'any strong','frontroll stale',["jump",{"h":14,"roll":-1,"grab":-0.2}],'A frontroll with a stalefish grab.','Svwx3FI9P-g');
+L('tind','Tantrum with indy grab',3,5,4,'any strong','indy backroll',["jump",{"h":14,"roll":1,"grab":0.1}],'','');
+L('botail','Board off, tail',4,4,5,'strong','boardoff',["jump",{"h":16,"off":1}],'A board off held by the tail.','1YfFxlx2VpM');
+L('bofin','Board off, fin',4,5,6,'strong','boardoff',["jump",{"h":16,"off":1}],'A board off held by a fin.','4TyD2RQwzaY');
+L('bospin','Board off spin',4,5,7,'strong','boardoff',["jump",{"h":17,"off":1}],'Spin the board while it’s off your feet.','-VLq8ovFPYc');
+L('boflip','Flip board off',4,5,7,'strong','boardoff',["jump",{"h":17,"off":1}],'Flip the board while it’s off your feet.','CyZklmrnu2U');
+L('bovar','Varial board pass',4,5,7,'strong','boardoff',["jump",{"h":17,"off":1}],'','WsfOgmvpJJg');
+L('bofr2','Double frontroll board off',4,5,7,'strong','boardoff dfr',["jump",{"h":17,"off":1,"roll":-2}],'A board off during two frontrolls.','XX2A1RRTDV8');
+L('boud','Upside-down fin board off',4,5,7,'strong','bofin',["jump",{"h":17,"off":1}],'A fin board off while you hang upside down.','N5hXK6LyCZ4');
+L('boudf','Upside-down double frontroll board off',4,5,8,'strong','bofr2 boud',["jump",{"h":17,"off":1,"roll":-2}],'','W8NZ9VPkjvw');
+L('jesus','Jesus walk',4,5,6,'strong flat','boardoff',["jump",{"h":16,"off":1}],'Take the board off and touch down with your feet on the water.','EzHH7_eEH7k');
+L('ttt','Tic tac toe',4,5,7,'strong','tictac',["jump",{"h":17,"off":1}],'','rYq8ZOZQJ6E');
+L('hstand','Handstand',4,5,5,'strong flat','boardoff',["jump",{"h":15}],'','8I5QuqQ7Ycw');
+L('bojs','Board off jump start',4,5,4,'any','jstart boardoff',["jump",{"h":12,"off":1}],'A jump start with a board off.','cSSqQWUCGRM',1);
+L('megab','Backroll megaloop',5,5,8,'strong','mega brl',["jump",{"h":17,"loop":"mega","roll":1}],'A megaloop with a backroll from take-off.','78fRrFYhD2w');
+L('boogie','Boogie loop',5,5,8,'strong','mega frl fri',["jump",{"h":17,"loop":"mega","roll":-1}],'A kiteloop with an inverted frontroll.','JVSr8Yj5IQg');
+L('doobie','Doobie loop',5,5,10,'strong','boogie dfr',["jump",{"h":18,"loop":"mega","roll":-2}],'A kiteloop with two inverted frontrolls.','');
+L('sloop','S-loop',5,5,12,'strong','mega contra',["jump",{"h":20,"loop":"mega"}],'Loop the kite one way, then send it the other way half way through.','');
+L('ob','Ollie to blind',1,3,0,'flat','pop rblind',["jump",{"h":5}],'Pop without sending the kite and land with your back to it.','AqlA3Lmt25M');
+L('otb','Toeside ollie to blind',1,4,0,'flat','ob',["jump",{"h":5}],'The same, from your toeside edge.','o8rbZl5bczQ');
+L('frb','Frontroll to blind',2,4,2,'flat','frontroll rblind',["jump",{"h":12,"roll":-1}],'A frontroll that lands with your back to the kite.','YBDfL4DxU28');
+L('dfrb','Darkslide frontroll to blind',0,5,0,'flat','dark frb',["ground",{}],'A darkslide, then a frontroll that lands blind.','idcUSdio06Q');
+L('bdf','Blind double frontroll to blind',2,5,4,'flat','frb dfr',["jump",{"h":14,"roll":-2}],'Start blind, do two frontrolls and land blind.','');
+L('u2t','Raley to toeside',6,4,0,'flat','raley toe',["raley",{"h":10}],'A raley that lands toeside.','OQbZHNMCg8g');
+L('utr','Toeside raley',6,4,0,'flat','raley toe',["raley",{"h":10}],'A raley from your toeside edge.','fh71f9u8sBU');
+L('utt','Toeside raley to toeside',6,5,0,'flat','utr u2t',["raley",{"h":10}],'A toeside raley that lands toeside.','_4nIEdU_38A');
+L('ubr','Unhooked backroll',6,4,0,'flat','unhook backroll',["raley",{"h":10}],'A backroll with no harness.','lJQBE17f0uU');
+L('ubt','Unhooked backroll to toeside',6,4,0,'flat','ubr toe',["raley",{"h":10}],'An unhooked backroll that lands toeside.','jYk_2-ooex8');
+L('ufr','Unhooked frontroll',6,4,0,'flat','unhook frontroll',["raley",{"h":10}],'A frontroll with no harness.','bh0cN9X2GUQ');
+L('uft','Unhooked frontroll to toeside',6,4,0,'flat','ufr toe',["raley",{"h":10}],'An unhooked frontroll that lands toeside.','I1BUDsJMzmk');
+L('sbtoe','S-bend to toeside',6,4,0,'flat','sbend toe',["raley",{"h":10}],'An S-bend that lands toeside.','hIRsKjyPZRU');
+L('heart','Heart attack',6,5,0,'flat','sbend',["raley",{"h":10}],'','r9PNhYOKbpM');
+L('r2b','Raley to blind',6,5,0,'flat','raley spass',["raley",{"h":10,"blind":1}],'A raley that lands with your back to the kite.','CAYioAAb2-E');
+L('trb','Toeside raley to blind',6,5,0,'flat','utr r2b',["raley",{"h":10,"blind":1}],'A toeside raley that lands blind.','6ZExqc-i7t8');
+L('fr2b','Unhooked frontroll to blind',6,5,0,'flat','ufr spass',["raley",{"h":10,"blind":1}],'An unhooked frontroll that lands blind.','otiN6aFUkAA');
+L('s2b','S-bend to blind',6,5,0,'flat','sbend spass',["raley",{"h":10,"blind":1}],'An S-bend that lands blind.','sTIVlOreo_4');
+L('ro2b','Roastbeef back to blind',6,5,0,'flat','btb',["raley",{"h":10,"blind":1}],'A grab, then a blind landing.','');
+L('r2w','Raley to wrapped',6,5,0,'flat','raley',["raley",{"h":10}],'A raley that lands with the bar wrapped behind your back.','Byuf7MVP1ck');
+L('trw','Toeside raley to wrapped',6,5,0,'flat','utr r2w',["raley",{"h":10}],'A toeside raley that lands wrapped.','_8NSbaPxLdA');
+L('b2w','Backroll to wrapped',6,5,0,'flat','ubr r2w',["raley",{"h":10}],'An unhooked backroll that lands wrapped.','D4QoSjvbSbc');
+L('f2w','Frontroll to wrapped',6,5,0,'flat','ufr r2w',["raley",{"h":10}],'An unhooked frontroll that lands wrapped.','Ysaa687D1QA');
+L('s2w','S-bend to wrapped',6,5,0,'flat','sbend r2w',["raley",{"h":10}],'An S-bend that lands wrapped.','eGQu1WTAuTY');
+L('t313','313',6,5,0,'flat','r2b',["raley",{"h":10,"blind":1}],'A raley with a full turn and a handle pass.','fyDEYL6ukBI');
+L('b313','Backside 313',6,5,0,'flat','t313',["raley",{"h":10,"blind":1}],'','NFNJsngmFsQ');
+L('t315','315',6,5,0,'flat','t313',["raley",{"h":10,"blind":1}],'A raley with one and a half turns and a handle pass.','NlD1NezbzuA');
+L('b315','Backside 315',6,5,0,'flat','b313 t315',["raley",{"h":10,"blind":1}],'','uXChM1M4drA');
+L('bjudge','Blind judge',6,5,0,'flat','r2b',["raley",{"h":10,"blind":1}],'','h8bSVdwltLM');
+L('bair','Backroll to blind air pass',6,5,0,'flat','btb',["raley",{"h":10,"blind":1}],'Backroll to blind, passing the bar before you land.','F_KZACSsTQY');
+L('fair','Frontroll to blind air pass',6,5,0,'flat','fr2b',["raley",{"h":10,"blind":1}],'Frontroll to blind, passing the bar before you land.','h2gNiGQr0E8');
+L('sair','S-bend to blind air pass',6,5,0,'flat','s2b',["raley",{"h":10,"blind":1}],'S-bend to blind, passing the bar before you land.','-4_xwWDDLJs');
+L('bmobe','Back mobe',6,5,0,'flat','btb',["raley",{"h":10,"blind":1}],'An unhooked backroll with a full turn and a handle pass.','p__Q4DmE6Ak');
+L('bmobe5','Back mobe 5',6,5,0,'flat','bmobe',["raley",{"h":10,"blind":1}],'A back mobe with an extra half turn.','GekScsY3lC8');
+L('mbm','Mute back mobe',6,5,0,'flat','bmobe',["raley",{"h":10,"blind":1}],'A back mobe with a mute grab.','');
+L('fmobe','Front mobe',6,5,0,'flat','fr2b',["raley",{"h":10,"blind":1}],'An unhooked frontroll with a full turn and a handle pass.','0-WqUBvP7Zg');
+L('fbm','Front blind mobe',6,5,0,'flat','fmobe',["raley",{"h":10,"blind":1}],'','bOyiFoT8X50');
+L('smobe','S-mobe',6,5,0,'flat','s2b',["raley",{"h":10,"blind":1}],'An S-bend with a handle pass.','Jf3hy0WajmM');
+L('kgb','KGB',6,5,0,'flat','bmobe',["raley",{"h":10,"blind":1}],'','Elgi8GVktO0');
+L('crow','Crow mobe',6,5,0,'flat','fmobe',["raley",{"h":10,"blind":1}],'','tzNMlEjV3Gs');
+L('slim','Slim chance',6,5,0,'flat','fmobe',["raley",{"h":10,"blind":1}],'','eqTQSTnRA6Y');
+L('slim5','Slim chance 5',6,5,0,'flat','slim',["raley",{"h":10,"blind":1}],'','QN5lyeD-FfE');
+L('totsie','Tootsie roll',6,5,0,'flat','trb ubr',["raley",{"h":10,"blind":1}],'','xsInUnKzd48');
+L('rose','Pete Rose',6,5,0,'flat','trb ubr',["raley",{"h":10,"blind":1}],'','nD9LT8eMrjg');
+L('gspot','G-spot',6,5,0,'flat','trb',["raley",{"h":10,"blind":1}],'','7EN31EVVTyg');
+/* Duotone Academy tutorials (YouTube) for the tricks above that have their own steps */
+for(const z of['megab','boogie','doobie','sloop'])TRICKS.find(t=>t.id===z).care=TRICKS.find(t=>t.id==='mega').care;
+for(const z of['barefoot','hstand'])TRICKS.find(t=>t.id===z).solo=1;
+for(const z of['jstart','bjump','bojs'])TRICKS.find(t=>t.id===z).care='You’re over sand at take-off. Only with a wide, empty beach and steady side-onshore wind, never when you’re strongly powered.';
+const VID={pop:'hDhsijK0-EE',jump:'7b0so8Ny60Y',jt:'D56vEWMxcs8',backroll:'kWRV6i5A5lc',bt:'3s8hn-EBBA8',tail:'QBMS31CqhhE',frontroll:'SWFppqKwEY0',ft:'ReSiLIVQlzA',hd:'S0AH9Bzmc9Y',hdb:'70j4cYaLBuY',brg:'NDjEotgaDHE',onefoot:'Yh_EF7PeoaI',dark:'LiXYdDnoidE',dbr:'_V5z8IuOlMk',boardoff:'X2T8-cWu2tE',loop:'OVFuh6M3FaE',tictac:'hQI_h8jZH18',mega:'w7UuI482JcM',lateb:'AYqPXtL1Ajg',lbo:'edbXC146jBg',raley:'7B1ZKcej9Mo',sbend:'U5zmR5fgFwc',btb:'1lG7tYTKLIg'};
+for(const t of TRICKS)t.vid??=VID[t.id]||'';
+const FAMILIES=[["Transitions","slide toe hbt jt dlt jtd oft ofdt dhc".split(' ')],
+ ["On the water","spht spth rblind bodys lizard barefoot bstart rstart jstart".split(' ')],
+ ["Jumps","pop ptoe jump kick bjump".split(' ')],
+ ["Backrolls","backroll sbt b2t bt dbr btd bbar dbt ibt ibto".split(' ')],
+ ["Frontrolls","frontroll ftoe ft ftt fri fnoh frant dfr fot frio tfr".split(' ')],
+ ["Drags and slides","hd ofd crail mute hdr hdb frhd dark ds1".split(' ')],
+ ["Grabs","pgrab tail nose indy seat table stale dead brg frg tfg sfg frig tind".split(' ')],
+ ["Board-offs","onefoot ofng boardoff botail bofin brbo bot tictac bospin boflip bovar bofr2 jesus hstand ttt ttbt boud boudf bojs".split(' ')],
  ["Kiteloops","heli loop brl frl".split(' ')],
- ["Big air","big mega contra lateb lbo dloop".split(' ')],
- ["Unhooked","unhook raley sbend spass btb".split(' ')]];
+ ["Big air","big mega megab lateb contra lbo boogie dloop doobie sloop".split(' ')],
+ ["Landing blind","ob otb frb dfrb bdf".split(' ')],
+ ["Unhooked","unhook raley ubr ufr u2t utr utt ubt uft sbend sbtoe spass heart".split(' ')],
+ ["Unhooked to blind","r2b btb fr2b s2b trb ro2b r2w b2w f2w s2w trw".split(' ')],
+ ["Handle passes","bjudge t313 b313 t315 b315 bair fair sair bmobe bmobe5 mbm fmobe fbm smobe kgb crow slim slim5 totsie rose gspot".split(' ')]];
 const BY=Object.fromEntries(TRICKS.map(t=>[t.id,t]));
 </script>
 <script>
@@ -321,7 +441,7 @@ const KITES=[{s:13,n:'Duotone Evo D/Lab'},{s:11,n:'North Reach Ultra'},{s:9,n:'N
 /* ---------- helpers ---------- */
 const $=i=>document.getElementById(i),V=$('view'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('kc2-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('kc2-'+k,JSON.stringify(v));return true}catch{return false}};
-const r1=n=>Math.round(n*10)/10,mean=(a,f=x=>x)=>a.reduce((s,x)=>s+f(x),0)/a.length,low=s=>s.charAt(0).toLowerCase()+s.slice(1),uniq=a=>[...new Set(a)];
+const r1=n=>Math.round(n*10)/10,mean=(a,f=x=>x)=>a.reduce((s,x)=>s+f(x),0)/a.length,low=s=>/^(.-|KGB|Pete|Jesus)/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1),uniq=a=>[...new Set(a)];
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dObj=d=>new Date(d+'T12:00'),today=()=>iso(new Date()),ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)},gap=d=>Math.round((dObj(d)-dObj(today()))/864e5);
 const dFmt=(d,o)=>dObj(d).toLocaleDateString('en-GB',o),dShort=d=>gap(d)===0?'Today':gap(d)===-1?'Yesterday':dFmt(d,{weekday:'short',day:'numeric'}).replace(',',''),dLong=d=>gap(d)===0?'today':dFmt(d,{weekday:'long',day:'numeric',month:'long'}).replace(',','');
 const label=(n,d)=>`${n}, ${/^(Today|Yesterday)$/.test(dShort(d))?low(dShort(d)):dShort(d)}`,clock=h=>h>12?h-12:h,hrs=t=>t===1?'1 hour':(t%1?Math.floor(t)+'½':t)+' hours';
@@ -330,8 +450,11 @@ const jsn=async(u,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort
 
 /* ---------- what's saved on this phone ---------- */
 const okSpot=s=>s&&typeof s.name==='string'&&Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&(s.dirs===null||/^[gso]{16}$/.test(s.dirs));
-const fresh=()=>({weight:REF,maxWind:38,jump:5,kites:KITES,spots:SPOTS,sel:['kick','sbt','hd','heli'],land:['slide','toe','pop','jump','backroll'],lv:{},plans:[],ed:{},log:[],ready:false});
-let S={...fresh(),...get('me',{})};S.spots=S.spots.filter(okSpot);if(!S.spots.length)S.spots=SPOTS.slice();
+const PW={easy:.9,normal:1,full:1.12}; // how early to hand over to the smaller kite
+/* the ranges set by hand for the owner's own quiver are left alone */
+const tuned=o=>+o.weight===REF&&[13,11,9,8].every(v=>o.kites?.some(k=>+k.s===v));
+const fresh=()=>({power:'normal',weight:REF,maxWind:38,jump:5,kites:KITES,spots:SPOTS,sel:['kick','sbt','hd','heli'],land:['slide','toe','pop','jump','backroll'],lv:{},plans:[],ed:{},log:[],ready:false});
+let S={...fresh(),...get('me',{})};if(!PW[get('me',{}).power]&&tuned(S))S.power='normal';S.spots=S.spots.filter(okSpot);if(!S.spots.length)S.spots=SPOTS.slice();
 /* tricks that no longer exist drop out of anything saved earlier */
 {const live=z=>BY[z];S.sel=S.sel.filter(live);S.land=S.land.filter(live);S.plans.forEach(p=>p.rows=p.rows.filter((r,i,a)=>{if(r.rest&&i)a[i-1].min+=r.min;return!r.rest}));S.plans=S.plans.filter(p=>p.rows.every(r=>BY[r.id]));for(const k in S.ed)if(k.split('|')[1]<today()||!S.ed[k].rows.every(r=>BY[r.id]))delete S.ed[k];S.log=S.log.map(x=>({...x,tricks:x.tricks.filter(t=>BY[t.id])}))}
 let fc=get('fc',{}),failed=false,busy=false;
@@ -340,7 +463,7 @@ const save=()=>put('me',S),spot=id=>S.spots.find(s=>s.id===id)||(S.near?.id===id
 /* ---------- kites: weight and quiver set the ranges, sessions fine-tune them ---------- */
 const own=()=>uniq(S.kites.filter(k=>!k.off).map(k=>k.s)).sort((a,b)=>b-a);
 const eff=(a,g)=>a+GUST*Math.max((g??a*1.22)-a,0);
-function base(o){const w=S.weight/REF;return o.length?[...o.map((v,i)=>(i?(PAIR[o[i-1]+'-'+v]??230/Math.sqrt(o[i-1]*v)):208/v)*w),264/o.at(-1)*w]:[]}
+function base(o){const w=S.weight/REF,p=PW[S.power]||1,end=264/o.at(-1)*w;return o.length?[...o.map((v,i)=>i?Math.min((PAIR[o[i-1]+'-'+v]??230/Math.sqrt(o[i-1]*v))*w*p,end-1.5):208/v*w),end]:[]}
 /* cuts: [start of biggest kite, hand-overs…, end of the smallest kite's normal range].
    Each logged session nudges the boundary next to the kite used. The same spot and water count most. */
 function cuts(ctx){const o=own(),B=base(o);if(!o.length)return B;const sum=B.map(()=>0),w=B.map(()=>0);
@@ -393,7 +516,7 @@ const nextGood=(id,after='')=>days(id).filter(d=>d>after).map(d=>dayInfo(id,d)).
 /* ---------- tricks ---------- */
 /* lv: s = good sessions so far, n = tries, f = last mistake. Learned after GOOD good sessions, then the next trick in the family is up. */
 const GOOD=3,level=id=>{const l=S.lv[id];return l?{...l,s:Math.min(GOOD-1,l.s)}:{s:0,n:10}},family=id=>FAMILIES.find(f=>f[1].includes(id)),good=s=>`${s} of ${GOOD} good sessions`,solid=id=>S.land.includes(id),need=id=>BY[id].needs.find(n=>!solid(n)),root=id=>{let n;while(n=need(id))id=n;return id},under=(id,o=[])=>{for(const n of BY[id].needs)if(!o.includes(n)){o.push(n);under(n,o)}return o};
-const isLoop=t=>t.group===5||t.id==='dlt'||t.id==='btd'||t.id==='jtd',MANY={kick:'Kicker jumps',jtd:'Downlooped jump transitions',sbt:'Surface backrolls'},many=t=>MANY[t.id]??(/s$/.test(t.name)?t.name:t.name+'s');
+const isLoop=t=>t.group===5||t.id==='dlt'||t.id==='btd'||t.id==='jtd',MANY={kick:'Kicker jumps',jtd:'Downlooped jump transitions',sbt:'Surface backrolls'},many=t=>MANY[t.id]??(/s$| (to|with|walk|toe)\b|,|blind$|^(Barefoot|Deadman|Tabletop|315|313)/.test(t.name)?t.name:t.name+'s');
 /* Why a trick doesn't suit the day, or nothing if it does. First loops need a kite at the light end of its range, steady wind and no big waves. */
 function unfit(t,D){
  const e=eff(D.avg,D.gust),k=D.o.indexOf(D.kite),pos=(e-D.c[k])/Math.max(1,D.c[k+1]-D.c[k]),r=D.gust/D.avg,learn=!solid(t.id),wavy=D.water==='waves',flat=D.water==='flat',heavy=S.weight/REF;
@@ -410,7 +533,7 @@ function build(D,len){
  const seen={},fit=[],skip={},no=t=>unfit(t,D);
  for(const id of S.sel.filter(z=>BY[z]&&!solid(z))){const r=root(id),t=BY[r],w=no(t);if(w)(skip[w]??=[]).push(low(many(BY[id])));else if(!seen[r]){seen[r]=1;fit.push({t,to:r===id?null:BY[id]})}}
  const sc=f=>(D.water==='waves'&&f.t.cond.includes('waves')?3:0)+(D.water==='flat'&&f.t.cond.includes('flat')?2:0)+(level(f.t.id).s>0?1.5:0)+(level(f.t.id).f?1:0)+(isLoop(f.t)?1:0)-(f.to?1:0)-f.t.level*.5;
- fit.sort((a,b)=>sc(b)-sc(a));const fresh1=!fit.length&&nextUp(null,D);if(fresh1){fit.push({t:fresh1,fresh:1});seen[fresh1.id]=1}const pick=fit.slice(0,len<=1?2:len<3?3:4),spare=S.land.filter(z=>BY[z]&&z!=='jump'&&z!=='pop'&&!seen[z]&&!no(BY[z])).sort((a,b)=>BY[b].level-BY[a].level);
+ fit.sort((a,b)=>sc(b)-sc(a));const fresh1=!fit.length&&nextUp(null,D);if(fresh1){fit.push({t:fresh1,fresh:1});seen[fresh1.id]=1}const pick=fit.slice(0,len<=1?2:len<3?3:4),spare=S.land.filter(z=>BY[z]&&z!=='jump'&&z!=='pop'&&!BY[z].solo&&!seen[z]&&!no(BY[z])).sort((a,b)=>BY[b].level-BY[a].level);
  while(pick.length<(len>=2?3:2)&&spare.length)pick.push({t:BY[spare.shift()],keep:1});if(!pick.length)pick.push({t:BY.pop,keep:1});
  const end=len<=1?5:10,W=pick.map((_,i)=>i?1:1.4),out=[];let left=len*60-10-end;
  pick.forEach((f,i)=>{const min=i===pick.length-1?left:Math.round(left*W[i]/W.slice(i).reduce((a,b)=>a+b,0)/5)*5,L=level(f.t.id);left-=min;
@@ -455,11 +578,11 @@ let at={s:'home',d:0},len=null,holding=false,R=null,cur=null,gone=null,runs=[],l
 const TABS=[['home','Plan'],['tricks','My tricks'],['log','Sessions'],['me','Me']],MODAL=['edit','pick','search','kite','ride','debrief','result'],NONAV=['setup',...MODAL],TABOF={tricks:'tricks',log:'log',entry:'log',me:'me'};
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),EASE='cubic-bezier(.32,.72,0,1)',keep=new Map(),stage=$('stage'),sc=()=>cur?.querySelector('.scroll'),spotKey=()=>at.d+at.s+(at.id||'');
 const activeTab=()=>TABOF[at.s]||(at.s==='trick'&&at.from==='tricks'?'tricks':'home');
-function to(s,o={},kind){hush();remember();len=null;at={s,...o,from:activeTab(),d:at.d+1};keep.delete(spotKey());history.pushState(at,'');draw(kind||(MODAL.includes(s)?'up':'push'))}
+function to(s,o={},kind){hush();remember();len=null;if(tq)history.replaceState({...at,q:tq},'');tq='';at={s,...o,from:activeTab(),d:at.d+1};keep.delete(spotKey());history.pushState(at,'');draw(kind||(MODAL.includes(s)?'up':'push'))}
 const remember=()=>{if(sc())keep.set(spotKey(),sc().scrollTop)};
-function tab(s,kind){hush();const was=at.s;at={s,d:0};keep.delete(spotKey());history.replaceState(at,'');draw(kind||(MODAL.includes(was)?'down':'fade'))}
+function tab(s,kind){tq='';hush();const was=at.s;at={s,d:0};keep.delete(spotKey());history.replaceState(at,'');draw(kind||(MODAL.includes(was)?'down':'fade'))}
 const back=alt=>at.d>0?history.back():tab(alt||activeTab());
-addEventListener('popstate',e=>{hush();const was=at,ua=e.hasUAVisualTransition||Date.now()-swipe<900;remember();at=e.state||{s:'home',d:0};len=null;if(['debrief','result'].includes(at.s)&&!R)at={s:'log',d:0};if(at.s==='spot'&&!E?.lat)at={s:'home',d:0};
+addEventListener('popstate',e=>{hush();const was=at,ua=e.hasUAVisualTransition||Date.now()-swipe<900;remember();at=e.state||{s:'home',d:0};tq=at.q||'';len=null;if(['debrief','result'].includes(at.s)&&!R)at={s:'log',d:0};if(at.s==='spot'&&!E?.lat)at={s:'home',d:0};
  draw(ua?'none':at.d>was.d?'push':MODAL.includes(was.s)?'down':was.s==='day'&&at.s==='home'?'unplace':was.s==='plan'&&['day','home'].includes(at.s)?'unmorph':'pop',was)});
 /* the phone's own edge swipe already animates, so don't animate twice */
 addEventListener('touchstart',e=>{if(e.touches[0].clientX<28)swipe=Date.now()},{passive:true});addEventListener('touchend',()=>{if(swipe)swipe=Date.now()},{passive:true});
@@ -540,20 +663,19 @@ plan(){const s=spot(at.id),D=s&&dayInfo(at.id,at.date),T0=s?`${esc(s.name)}<smal
 
 /* change the day's tricks and tries */
 edit(){if(!M)return page({hero:'<h1>Edit plan</h1>',body:''});return page({title:'Edit plan',left:'<button class="ib t" data-a="back">Cancel</button>',hero:'<h1>Edit plan</h1>',body:`<div id="er">${edRows()}</div>`,foot:btn('editok','Done','go')})},
-pick(){if(!M)return page({hero:'<h1>Tricks</h1>',body:''});const D=dayInfo(at.id,at.date),has=new Set(M.rows.filter(r=>!r.warm).map(r=>r.id)),l=TRICKS.filter(t=>!has.has(t.id)),A=l.filter(t=>S.sel.includes(t.id)&&!solid(t.id)),B=l.filter(t=>solid(t.id)),C=l.filter(t=>!A.includes(t)&&!B.includes(t)).sort((a,b)=>a.level-b.level),
- sec=(h,a)=>a.length?`<div class="sec"><h2>${h}</h2><div class="lines">${a.map(t=>{const w=whyOf(t,D);return`<button class="pk press" data-a="picked" data-v="${t.id}"><span><b>${esc(t.name)}</b>${w.warn?`<em>${esc(w.why)}</em>`:''}</span>${I.plus}</button>`}).join('')}</div></div>`:'';
- return page({title:M.at==null?'Add a trick':'Swap trick',hero:`<h1>${M.at==null?'Add a trick':'Swap trick'}</h1>`,body:sec('Learning',A)+sec('Learned',B)+sec('More tricks',C)})},
+pick(){if(!M)return page({hero:'<h1>Tricks</h1>',body:''});
+ return page({title:M.at==null?'Add a trick':'Swap trick',hero:`<h1>${M.at==null?'Add a trick':'Swap trick'}</h1>`,body:`${qbox()}<div id="pl">${pickList()}</div>`})},
 
-trick(){const t=BY[at.id],L=level(t.id),ok=solid(t.id),f=!ok&&FAULT[L.f],n=!ok&&need(t.id),A=ANIM[t.id],own=A&&!A.view,yt=c=>`<a class="${c}" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('kitesurf '+t.name+' tutorial')}">${I.play}${c==='yt'?'YouTube':'Watch on YouTube'}</a>`;
+trick(){const t=BY[at.id],L=level(t.id),ok=solid(t.id),f=!ok&&FAULT[L.f],n=!ok&&need(t.id),A=ANIM[t.id],own=A&&!A.view,yt=c=>`<a class="${c}" target="_blank" rel="noopener" href="${esc(t.vid?'https://www.youtube.com/watch?v='+t.vid:'https://www.youtube.com/results?search_query='+encodeURIComponent('kitesurf '+t.name+' tutorial'))}">${c==='vid'?`<img src="https://i.ytimg.com/vi/${t.vid}/hqdefault.jpg" alt="" onerror="this.remove()"><span>${I.play}Watch the tutorial</span>`:I.play+(c==='yt'?'YouTube':t.vid?'Watch on YouTube':'Search on YouTube')}</a>`;
  const live=own,extra=`${n?`<p style="margin-${own?'top':'bottom'}:16px;font-weight:600">Learn first: ${joinAnd(t.needs.filter(z=>!solid(z)).map(z=>low(BY[z].name)))}.</p>`:''}${f?`<div class="note" style="margin-${own?'top':'bottom'}:18px"><b>Fix: ${low(f[0])}</b>${esc(f[2])}<br><em>Drill:</em> ${esc(f[3])}</div>`:''}`;
- return page({ink:1,title:esc(t.name),right:stateBtn(t.id),hero:`<div class="nm"><h1>${esc(t.name)}</h1><p>${esc(CUE[t.id])}</p></div>${A?`<div class="s3"><p class="s3m" role="status"></p></div><div class="ctl" hidden><button class="pp" data-a="pp" aria-label="Pause">${I.pause}</button>${range('scrub',0,1000,0,1,'Position in the trick')}<button class="ib t" data-a="speed" aria-label="Speed">½×</button><button class="ib t" data-a="barbox" aria-pressed="true">Bar</button><button class="ib t" data-a="view">View</button></div>`:yt('btn go')}`,
- body:`${live?'':extra}
+ return page({ink:1,title:esc(t.name),right:stateBtn(t.id),hero:`<div class="nm"><h1>${esc(t.name)}</h1><p>${esc(CUE[t.id]||t.desc||'')}</p></div>${A?`<div class="s3"><p class="s3m" role="status"></p></div><div class="ctl" hidden><button class="pp" data-a="pp" aria-label="Pause">${I.pause}</button>${range('scrub',0,1000,0,1,'Position in the trick')}<button class="ib t" data-a="speed" aria-label="Speed">½×</button><button class="ib t" data-a="barbox" aria-pressed="true">Bar</button><button class="ib t" data-a="view">View</button></div>`:yt(t.lite&&t.vid?'vid':'btn go')}`,
+ body:t.lite?`${extra||''}${t.care?`<div class="warn">${I.warn}<span>${esc(t.care)}</span></div>`:''}${(p=>p.length?`<div class="sec"><h2>Progress</h2>${chart(p,true)}</div>`:'')(tried(t.id))}<p class="sub" style="margin-top:18px;font-size:13px">${t.vid?'Video by Duotone Academy. ':''}No animation for this one yet.</p>`:`${live?'':extra}
  <div class="lr"><h2>How to</h2>${A?yt('yt'):''}</div>${t.care||A?.view?`<div class="warn ${live?'sm':''}" style="margin-top:12px">${I.warn}<span>${esc([t.care,A?.view&&'The animation is for viewing only. Don’t learn this trick from it.'].filter(Boolean).join(' '))}</span></div>`:''}
  ${live?`<div class="pgr card"><div class="sg">${A.steps.map((x,i)=>`<button data-a="step" data-v="${i}" aria-label="Step ${i+1}, ${esc(x.n)}"><i></i></button>`).join('')}</div><div class="pgt" aria-live="off"><b></b><p></p></div><div class="lr"><button class="ib rnd" data-a="nudge" data-v="-1" aria-label="Previous step">${I.back}</button><span class="sub pgn"></span><button class="ib rnd" data-a="nudge" data-v="1" aria-label="Next step">${I.fwd}</button></div></div>`:stepList(t.steps)}${A?`<p class="sub" style="margin-top:10px;font-size:13px">Draft, not checked by an instructor.</p>`:''}${live?extra:''}
  ${(p=>p.length?`<div class="sec"><h2>Progress</h2>${chart(p,t.id!=='jump')}</div>`:'')(t.id==='jump'?heights():tried(t.id))}
  <div class="sec"><h2>Common mistakes</h2>${more(faultsFor(t).map(k=>[FAULT[k][0],FAULT[k][2]]))}</div>`})},
 
-tricks(){return page({ink:1,left:'',title:'My tricks',hero:'<h1>My tricks</h1>',body:`<div id="tl">${trickList()}</div>`})},
+tricks(){return page({ink:1,left:'',title:'My tricks',hero:'<h1>My tricks</h1>',body:`${qbox()}<div id="tl" style="margin-top:22px">${trickList()}</div>`})},
 
 log(){const P=[...S.plans].sort((a,b)=>a.date<b.date?-1:1),up=S.land.filter(z=>BY[z]).length,j=Math.max(0,...S.log.map(x=>x.best||0));
  return page({ink:1,left:'',title:'Sessions',right:`<button class="ib" data-a="ride" aria-label="Add a session">${I.plus}</button>`,hero:`<h1>Sessions</h1>`,body:`${toLog()?'<h2 style="margin-bottom:10px">How did it go?</h2>':''}${P.sort((a,b)=>due(b)-due(a)).map(p=>`<div class="card lr" style="margin-bottom:10px"><span style="line-height:1.3;font-size:14px;color:var(--tx2)"><b style="display:block;font-size:17px;color:var(--tx)">${esc(label(p.name,p.date))}</b>${esc(gap(p.date)<0?`${p.kite}m, ${hrs(p.len)}`:planLine(p))}</span><button class="chip" style="flex:none;background:var(--go);color:var(--ink);font-weight:700" data-a="${due(p)?'debrief':'openplan'}" data-v="${esc(p.id)}">${due(p)?'Log it':'Open plan'}</button></div>`).join('')}
@@ -577,30 +699,40 @@ result(){const c=R.res,ups=c.filter(x=>x.up>0).length,dn=c.filter(x=>x.tag==='Ea
 me(){const o=own(),c=cuts(),B=base(o),mv=v=>{const i=o.indexOf(v);return i>=0&&(Math.abs(c[i]-B[i])>=.5||Math.abs(c[i+1]-B[i+1])>=.5)};
  return page({ink:1,left:'',title:'Me',hero:'<h1>Me</h1>',body:`${slide('wt','Weight',S.weight+' kg',45,120,S.weight)}
  <div class="sec lr"><h2 style="margin:0">My quiver</h2><button class="ib" data-a="kopen" data-v="" aria-label="Add a kite" style="margin-right:-10px">${I.plus}</button></div><div class="lines">${[...S.kites].sort((a,b)=>b.s-a.s).map(k=>{const i=S.kites.indexOf(k),r=kr(k.s);return`<div class="kite ${k.off?'offk':''}"><button class="press" data-a="kopen" data-v="${i}" aria-label="Edit the ${k.s}m"><span class="z">${k.s}m</span><span class="n">${esc(k.n||'Kite')}</span><span class="r" data-k="${k.s}">${k.off?'Off':r.t}</span><span class="rg"><i data-g="${k.s}" style="left:${r.l}%;width:${k.off?0:r.w}%"></i></span></button><button class="sw" role="switch" aria-checked="${!k.off}" aria-label="Use the ${k.s}m" data-a="ktoggle" data-v="${i}"></button></div>`}).join('')}</div><p class="sub" style="margin-top:6px">${S.kites.some(k=>!k.off&&mv(k.s))?'Adjusted from your sessions.':'Set for your weight.'}</p>
+ <h2 style="margin:24px 0 10px">Power</h2>${seg('power',[['easy','Relaxed'],['normal','Normal'],['full','Powered']],S.power)}
  <div class="sec">${slide('mw','Max wind',S.maxWind+' kn',20,45,S.maxWind)}</div><div style="margin-top:14px">${slide('uj','Usual jump',S.jump+' m',0,20,S.jump,.5)}</div>
  <div class="sec"><h2>Backup</h2><p class="sub" style="margin-bottom:12px">Your data lives on this phone only.</p><textarea id="bk" rows="2" aria-label="Backup text" placeholder="Paste a backup to restore"></textarea><div class="two" style="margin-top:10px">${btn('copy','Copy')}${btn('restore','Restore')}</div></div>
  <p class="sub" style="margin-top:28px;font-size:13px">Forecast: Open-Meteo, KNMI. Maps: © OpenStreetMap contributors. General advice, not a replacement for an instructor.</p>`})},
 
 kite(){return page({ink:1,title:'',left:`<button class="ib t" data-a="back">Cancel</button>`,hero:`<h1>${K.i<0?'Add kite':'Edit kite'}</h1>`,body:`${slide('ks','Size',K.s+'m',4,18,K.s,.5)}<label for="kn" style="display:block;margin:18px 0 8px;font-size:17px;font-weight:700">Name</label><input id="kn" type="text" maxlength="30" value="${esc(K.n)}" placeholder="North Orbit">${K.i<0?'':`<div style="margin-top:18px">${btn('kremove','Remove kite','bad')}</div>`}`,foot:btn('kadd',K.i<0?'Add kite':'Save','go')})},
 
-setup(){const T=['About you','Your kites','Your tricks'][step-1],common=['slide','toe','dlt','hd','pop','jump','jt','kick','backroll','frontroll','bt','tail','boardoff','heli','loop','unhook'];
- return page({title:'',left:step>1?`<button class="ib" data-a="prev" aria-label="Back">${I.back}</button>`:`<span class="brand" style="padding-left:8px">${MARK}Quiver</span>`,right:`<span class="dots" style="padding-right:8px" aria-label="Step ${step} of 3">${[1,2,3].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</span>`,hero:`<h1>${T}</h1>`,body:step===1?`${slide('wt','Weight',S.weight+' kg',45,120,S.weight)}<div style="margin-top:26px">${slide('uj','Usual jump',S.jump+' m',0,20,S.jump,.5)}</div><p class="sub">Your average, not your best.</p>`
- :step===2?`<div class="gochips" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[17,15,14,13,12,11,10,9,8,7,6,5].map(v=>chip('ksize',v,v+'m',S.kites.some(k=>k.s===v&&!k.off),'sz')).join('')}</div>`:`<p class="sub" style="margin-bottom:16px">Tap what you’ve learned.</p><div class="chips gochips">${common.map(k=>chip('land',k,BY[k].name,solid(k))).join('')}</div>`,foot:btn('next',step===3?'Done':'Next','go')})},
+setup(){const T=['About you','Your kites','What have you learned?','What do you want to learn?'][step-1];if(step===4&&!first8.length)first8=wanted();
+ return page({title:'',left:step>1?`<button class="ib" data-a="prev" aria-label="Back">${I.back}</button>`:`<span class="brand" style="padding-left:8px">${MARK}Quiver</span>`,right:`<span class="dots" style="padding-right:8px" aria-label="Step ${step} of 4">${[1,2,3,4].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</span>`,hero:`<h1>${T}</h1>`,body:step===1?`${slide('wt','Weight',S.weight+' kg',45,120,S.weight)}<div style="margin-top:26px">${slide('uj','Usual jump',S.jump+' m',0,20,S.jump,.5)}</div><p class="sub">Your average, not your best.</p>`
+ :step===2?`<div class="gochips" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[17,15,14,13,12,11,10,9,8,7,6,5].map(v=>chip('ksize',v,v+'m',S.kites.some(k=>k.s===v&&!k.off),'sz')).join('')}</div><h2 style="margin:28px 0 10px">How do you like it?</h2>${seg('power',[['easy','Relaxed'],['normal','Normal'],['full','Powered']],S.power)}`:`<p class="sub" style="margin-bottom:16px">${step===3?'Tap your hardest ones. The basics before them fill in.':'Pick three to five.'}</p>${qbox()}<div id="sl">${setList()}</div>`,foot:btn('next',step===4?'Done':'Next','go')})},
 
 spot(){return page({ink:1,title:E.isNew?'New spot':esc(E.name),hero:`<h1>${E.isNew?'New spot':'Safe winds'}</h1>`,body:`<label for="nm" style="display:block;margin-bottom:8px;font-weight:700">Name</label><input id="nm" type="text" maxlength="30" value="${esc(E.name)}"><div id="map"></div><p class="sub">Drag the pin to your launch.</p>
  <div class="sec"><h2>Wind directions</h2><p id="ds" role="status" style="font-weight:600">${esc(E.msg||'')}</p><svg id="dial" viewBox="0 0 200 200" style="display:block;width:min(100%,310px);margin:6px auto" role="group" aria-label="Wind directions"></svg><p class="sub">Where the wind comes from. Orange good, black tricky, grey offshore. Tap to change.</p></div>
  <div style="margin:16px 0 12px">${btn('calc','Set from map')}</div><p class="sub" style="margin-bottom:16px">Doesn’t cover local rules, sandbanks, groynes or swimming zones. Check the signs.</p>${btn('spotsave',E.isNew?'Save spot':'Save','go')}${E.isNew||S.spots.length<2?'':btn('spotremove','Remove spot','bad')}`})}
 };
 const kr=v=>{const o=own(),c=cuts(),i=o.indexOf(v);if(i<0)return{l:0,w:0,t:''};const X=n=>Math.max(0,Math.min(100,(n-8)/34*100));return{l:X(c[i]),w:X(c[i+1])-X(c[i]),t:`${Math.round(c[i])}–${Math.round(c[i+1])} kn`}};
+let tq='';const plain=x=>x.toLowerCase().replace(/raily/g,'raley').replace(/[^a-z0-9]/g,''),hits=()=>TRICKS.filter(t=>plain(t.name).includes(plain(tq))),
+ qbox=()=>`<input type="search" id="tq" value="${esc(tq)}" placeholder="Find a trick" aria-label="Find a trick" autocomplete="off" autocorrect="off" spellcheck="false">`,none='<p class="sub" style="margin-top:16px">No trick with that name.</p>';
+/* the setup lists: every family folds open to its tricks */
+const wanted=()=>TRICKS.filter(t=>!solid(t.id)&&!need(t.id)&&!t.solo&&t.group!==6&&t.jump<=S.jump+1&&(!t.lite||t.vid)).map(t=>[Math.abs(t.level-Math.max(1,...S.land.filter(z=>BY[z]).map(z=>BY[z].level))-.4)+(t.lite?.3:0),t]).sort((a,b)=>a[0]-b[0]).slice(0,8).map(x=>x[1].id);
+let first8=[];
+function setList(){const want=step===4,on=z=>want?S.sel.includes(z):solid(z),l=a=>`<div class="chips gochips">${a.map(z=>chip(want?'want':'land',z,BY[z].name,on(z))).join('')}</div>`,ok=z=>!want||!solid(z);
+ if(plain(tq)){const h=hits().map(t=>t.id).filter(ok);return h.length?`<div style="margin-top:18px">${l(h)}</div>`:none}
+ return`${want&&first8.length?`<h2 style="margin:22px 0 12px">Good next steps</h2>${l(first8)}`:''}<div class="lines" style="margin-top:14px">${FAMILIES.map(([f,ids],i)=>{const a=ids.filter(ok);return a.length?`<details data-i="${i}" ${opened.has(i)?'open':''}><summary><b>${f}</b><span>${(c=>c?c+(want?' picked':' learned'):a.length)(a.filter(on).length)}</span>${I.next}</summary>${l(a)}<div style="height:16px"></div></details>`:''}).join('')}</div>`}
 /* One page: what you're learning, then every family. A trick's state is always changed in the same place, on the right. */
 const learning=()=>FAMILIES.flatMap(f=>f[1]).filter(z=>S.sel.includes(z)&&!solid(z));
 function trickList(){
  const row=(id,k)=>{const t=BY[id],ok=solid(id),on=!ok&&S.sel.includes(id),n=!ok&&need(id),s=level(id).s;
   const sub=ok?'Learned':n?(on?'Starting with ':'After ')+low(BY[on?root(id):n].name):t.jump>S.jump?`Needs ${t.jump} m jumps`:s||k==='on'?good(s):on?'Learning':'';
   return`<div class="tk" data-f="${k+id}"><button class="press ${n&&!on?'dimmed':''}" data-a="trick" data-v="${id}"><span class="ico">${ok?I.tick:on?ring(s,28):''}</span><span><b>${esc(t.name)}</b>${esc(sub)}</span></button>${ok||on?`<button class="ib" data-a="opts" data-v="${id}" aria-label="Change ${esc(t.name)}">${I.dots}</button>`:`<button class="add" data-a="learn" data-v="${id}" aria-label="Add ${esc(t.name)}">Add</button>`}</div>`};
+ if(plain(tq))return(h=>h.length?`<div class="lines" style="margin-top:10px">${h.map(t=>row(t.id,'all')).join('')}</div>`:none)(hits());
  const L=learning();
  return`<h2 data-f="h1">Learning</h2>${L.length?`<div class="lines">${L.map(z=>row(z,'on')).join('')}</div>`:'<p class="sub" data-f="none" style="margin-top:6px">Nothing yet. Add three to five.</p>'}
- <h2 class="grp" data-f="h3">All tricks</h2><div class="lines">${FAMILIES.map(([f,ids],i)=>{const op=opened.has(i),c=ids.filter(solid).length;return`<div class="famc ${op?'open':''}" data-f="f${i}"><button class="famh press" data-a="fam" data-v="${i}" aria-expanded="${op}"><b>${f}</b><span class="pips" aria-hidden="true">${ids.map(z=>`<i class="${solid(z)?'ok':S.sel.includes(z)?'on':''}"></i>`).join('')}</span><span class="cnt">${c} of ${ids.length}</span>${I.next}</button><div class="famb"><div>${ids.map(z=>row(z,'all')).join('')}</div></div></div>`}).join('')}</div>`}
+ <h2 class="grp" data-f="h3">All tricks</h2><div class="lines">${FAMILIES.map(([f,ids],i)=>{const op=opened.has(i),c=ids.filter(solid).length;return`<div class="famc ${op?'open':''}" data-f="f${i}"><button class="famh press" data-a="fam" data-v="${i}" aria-expanded="${op}"><b>${f}</b><span class="cnt">${c} of ${ids.length}</span>${I.next}</button><div class="famb"><div>${ids.map(z=>row(z,'all')).join('')}</div></div></div>`}).join('')}</div>`}
 
 /* ---------- spots: shoreline and safe winds ---------- */
 async function shore(lat,lon){
@@ -679,11 +811,13 @@ function judge(id,out,own){const l0=level(id),L=own?{...l0,n:own}:l0; /* the rid
 /* only known fields, with sane values, come back from a pasted backup */
 function clean(o){if(!o||!Array.isArray(o.log)||!Array.isArray(o.kites))throw 0;const n=(v,a,b,d)=>Number.isFinite(+v)&&v!==null?Math.max(a,Math.min(b,+v)):d,str=(v,l=40)=>String(v??'').slice(0,l),ids=a=>uniq((Array.isArray(a)?a:[]).filter(z=>BY[z])),dt=d=>/^\d{4}-\d\d-\d\d$/.test(d),wt=v=>['flat','chop','waves'].includes(v)?v:null;
  const f=fresh(),lv={};for(const k in o.lv||{})if(BY[k])lv[k]={s:Math.round(n(o.lv[k].s,0,GOOD-1,0)),n:Math.round(n(o.lv[k].n,3,30,10)),f:FAULT[o.lv[k].f]?o.lv[k].f:null};
- return{...f,weight:n(o.weight,45,120,REF),maxWind:n(o.maxWind,20,45,38),jump:n(o.jump,0,15,5),kites:o.kites.map(k=>({s:n(k.s,4,18,9),n:str(k.n,30),off:!!k.off})),spots:(o.spots||[]).filter(okSpot).map(s=>({id:str(s.id).replace(/\W/g,''),name:str(s.name),lat:s.lat,lon:s.lon,sea:!!s.sea,dirs:s.dirs})),sel:ids(o.sel),land:ids(o.land),lv,ready:true,plans:[],
+ return{...f,power:PW[o.power]?o.power:tuned(o)?'normal':f.power,weight:n(o.weight,45,120,REF),maxWind:n(o.maxWind,20,45,38),jump:n(o.jump,0,15,5),kites:o.kites.map(k=>({s:n(k.s,4,18,9),n:str(k.n,30),off:!!k.off})),spots:(o.spots||[]).filter(okSpot).map(s=>({id:str(s.id).replace(/\W/g,''),name:str(s.name),lat:s.lat,lon:s.lon,sea:!!s.sea,dirs:s.dirs})),sel:ids(o.sel),land:ids(o.land),lv,ready:true,plans:[],
   log:o.log.filter(x=>dt(x.date)).map((x,i)=>({id:'r'+i+str(x.id).replace(/\W/g,''),spot:x.spot?str(x.spot).replace(/\W/g,''):null,name:str(x.name),date:x.date,len:x.len?n(x.len,1,4,2):null,kite:x.kite?n(x.kite,4,18,9):null,avg:x.avg?n(x.avg,1,80,20):null,gust:x.gust?n(x.gust,1,100,25):null,water:wt(x.water),pow:x.pow==null?null:Math.round(n(x.pow,-2,2,0)),best:x.best?n(x.best,0,40,5):null,up:n(x.up,0,20,0),won:n(x.won,0,20,0),tricks:(x.tricks||[]).filter(t=>BY[t.id]).map(t=>({id:t.id,out:OUT.some(z=>z[0]===t.out)?t.out:'skip',f:FAULT[t.f]?t.f:null,...(t.of>0&&t.got!=null?{of:Math.round(n(t.of,1,40,10)),got:Math.round(n(t.got,0,40,0))}:{})}))}))}}
 
 
 const setLand=(id,on)=>{if(on){S.land=uniq([...S.land,id,...under(id)]);S.sel=S.sel.filter(z=>!S.land.includes(z))}else S.land=S.land.filter(z=>z!==id);save()};
+/* setup: colour the chips and count per family without redrawing the open lists */
+const tally=()=>{cur.querySelectorAll('[data-a=land],[data-a=want]').forEach(x=>pressed(x,(x.dataset.a==='land'?S.land:S.sel).includes(x.dataset.v)));cur.querySelectorAll('#sl details').forEach(d=>{const a=[...d.querySelectorAll('.chip')],c=a.filter(x=>x.getAttribute('aria-pressed')==='true').length;d.querySelector('summary span').textContent=c?c+(step===4?' picked':' learned'):a.length})};
 const editSpot=(s,isNew)=>{E={...s,isNew,run:0,msg:s.dirs?'':undefined};to('spot')};
 const pressed=(b,on)=>b?.setAttribute('aria-pressed',on);
 /* redraw the list; whatever stays slides to its new place, whatever is new fades in */
@@ -696,8 +830,12 @@ function menu(title,items){const old=document.activeElement,m=document.createEle
  m.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target.className==='scrim')close();return}close(b.dataset.i!==undefined?items[b.dataset.i][1]:null)};m.onkeydown=e=>{if(e.key==='Escape')close()};an(1,360);m.querySelector('.mbox button').focus({preventScroll:true})}
 function addPlan(){const D=dayInfo(at.id,at.date),T=+$('len').value,p={id:'p'+Date.now(),spot:at.id,name:at.id==='me'?'Near me':spot(at.id).name,date:at.date,len:T,kite:D.kite,avg:Math.round(D.avg),gust:Math.round(D.gust),water:D.water,...make(D,T)};S.plans=[...S.plans,p];if(!save()){S.plans=S.plans.filter(z=>z!==p);toast('Couldn’t save. Turn off private browsing.');return}try{navigator.storage?.persist?.()}catch{}return p}
 /* what to learn next: unlocked, within your jump height, easiest first, following on from the trick just learned */
-const nextUp=(id,D)=>{const okd=t=>t&&!solid(t.id)&&!S.sel.includes(t.id)&&t.group!==6&&!isLoop(t)&&t.jump<=S.jump;if(id){const f=family(id)[1],nx=f.slice(f.indexOf(id)+1).find(z=>!solid(z)),t=nx&&BY[root(nx)];if(okd(t))return t}const top=Math.max(1,...S.land.filter(z=>BY[z]).map(z=>BY[z].level)),near=t=>Math.abs(t.level-top-.4);return TRICKS.filter(t=>!solid(t.id)&&!S.sel.includes(t.id)&&!need(t.id)&&t.group!==6&&!isLoop(t)&&t.jump<=S.jump&&(!D||!unfit(t,D))).sort((a,b)=>b.needs.includes(id)-a.needs.includes(id)||near(a)-near(b)||a.jump-b.jump)[0]};
+const nextUp=(id,D)=>{const okd=t=>t&&!solid(t.id)&&!S.sel.includes(t.id)&&t.group!==6&&!isLoop(t)&&!t.solo&&(!t.lite||t.vid)&&t.jump<=S.jump;if(id){const f=family(id)[1],nx=f.slice(f.indexOf(id)+1).find(z=>!solid(z)),t=nx&&BY[root(nx)];if(okd(t))return t}const top=Math.max(1,...S.land.filter(z=>BY[z]).map(z=>BY[z].level)),near=t=>Math.abs(t.level-top-.4);return TRICKS.filter(t=>okd(t)&&!need(t.id)&&(!D||!unfit(t,D))).sort((a,b)=>b.needs.includes(id)-a.needs.includes(id)||near(a)-near(b)||(a.lite||0)-(b.lite||0)||a.jump-b.jump)[0]};
 let M=null; /* the plan being edited */
+function pickList(){const D=dayInfo(at.id,at.date),has=new Set(M.rows.filter(r=>!r.warm).map(r=>r.id)),l=TRICKS.filter(t=>!has.has(t.id)),A=l.filter(t=>S.sel.includes(t.id)&&!solid(t.id)),B=l.filter(t=>solid(t.id)&&!t.solo),
+ rows=a=>`<div class="lines">${a.map(t=>{const w=whyOf(t,D);return`<button class="pk press" data-a="picked" data-v="${t.id}"><span><b>${esc(t.name)}</b>${w.warn?`<em>${esc(w.why)}</em>`:''}</span>${I.plus}</button>`}).join('')}</div>`,sec=(h,a)=>a.length?`<div class="sec"><h2>${h}</h2>${rows(a)}</div>`:'';
+ if(plain(tq))return(h=>h.length?`<div style="margin-top:14px">${rows(h)}</div>`:none)(hits().filter(t=>!has.has(t.id)));
+ return sec('Learning',A)+sec('Learned',B)+`<div class="sec"><h2>All tricks</h2><div class="lines">${FAMILIES.map(([f,ids])=>{const a=ids.filter(z=>!has.has(z)&&!solid(z)&&!S.sel.includes(z)).map(z=>BY[z]);return a.length?`<details><summary><b>${f}</b><span>${a.length}</span>${I.next}</summary>${rows(a)}</details>`:''}).join('')}</div></div>`}
 const edRows=()=>M.rows.map((r,i)=>`<div class="er"><button class="press" data-a="swap" data-v="${i}" ${r.warm?'disabled':''}><b>${r.warm?'Easy jumps':esc(many(BY[r.id]))}</b><span>${r.warm?(r.first?'Warm up':'Finish easy'):'Swap'}</span></button><div class="stp"><button data-a="rep" data-v="${i}:-1" aria-label="Fewer">${I.minus}</button><b id="en${i}">${r.n}</b><button data-a="rep" data-v="${i}:1" aria-label="More">${I.plus}</button></div><button class="ib" data-a="erow" data-v="${i}" aria-label="Remove" ${M.rows.length<2?'disabled':''}>${I.x}</button></div>`).join('')+(M.rows.length<8?`<button class="addt" data-a="swap" data-v="">${I.plus}Add a trick</button>`:'')+(M.own?btn('reset','Back to recommended','q'):'');
 const ACT={
  prog(v,b){prog=v;cur.querySelectorAll('[data-a=prog]').forEach(x=>pressed(x,x===b));$('prog').querySelector('.pg').outerHTML=v==='h'?chart(heights()):chart(tried(v),1);b.scrollIntoView({behavior:calm.matches?'auto':'smooth',inline:'center',block:'nearest'})},
@@ -726,7 +864,7 @@ const ACT={
  learn(v){const was=[S.sel,S.land];S.sel=uniq([...S.sel,v]);S.land=S.land.filter(z=>z!==v);save();relist();toast(`Learning ${low(BY[v].name)}.`,()=>[S.sel,S.land]=was)},
  opts(v){const t=BY[v],was=[S.sel,S.land],set=(f,m)=>()=>{f();save();relist();toast(m,()=>[S.sel,S.land]=was)},off=()=>{S.sel=S.sel.filter(z=>z!==v);S.land=S.land.filter(z=>z!==v)};
   menu(t.name,[solid(v)?['Move back to learning',set(()=>{off();S.sel=uniq([...S.sel,v])},'Back in Learning.')]:['Mark as learned',set(()=>setLand(v,true),t.name+' learned.')],['Remove',set(off,t.name+' removed.'),'bad']])},
- land(v,b){setLand(v,!solid(v));cur.querySelectorAll('[data-a=land]').forEach(x=>pressed(x,solid(x.dataset.v)))},
+ land(v){setLand(v,!solid(v));tally()},want(v){S.sel=S.sel.includes(v)?S.sel.filter(z=>z!==v):[...S.sel,v];save();tally()},
  ride(){pick3={spot:S.spots[0].id,when:0,tr:[]};to('ride')},rspot(v){pick3.spot=v;cur.querySelectorAll('[data-a=rspot]').forEach(x=>pressed(x,x.dataset.v===v))},rwhen:v=>{pick3.when=+v},rtrick(v,b){const on=pick3.tr.includes(v);pick3.tr=on?pick3.tr.filter(z=>z!==v):[...pick3.tr,v];pressed(b,!on)},
  ridego(){const s=spot(pick3.spot),date=ago(pick3.when),D=s&&dayInfo(s.id,date);R={spot:s?.id||null,name:s?.name||'Other',date,tricks:pick3.tr.map(id=>({id,of:level(id).n})),kite:D?.kite??null,avg:D?.L?Math.round(D.go?D.avg:Math.max(...D.L.map(x=>x.a))):null,gust:D?.go?Math.round(D.gust):null,water:D?.water??null,pow:null,best:null};to('debrief',{},'push')},
  debrief(v){const p=S.plans.find(z=>z.id===v),D=dayInfo(p.spot,p.date);R={plan:p.id,spot:p.spot,name:p.name,date:p.date,len:p.len,tricks:p.rows.filter(r=>r.id&&!r.warm).map(r=>({id:r.id,of:r.n||level(r.id).n,own:r.own})),kite:p.kite,avg:Math.round(D?.go?D.avg:p.avg),gust:Math.round(D?.go?D.gust:p.gust),water:p.water,pow:null,best:null};to('debrief')},
@@ -739,8 +877,9 @@ const ACT={
  entry:v=>to('entry',{id:v}),delentry(){const x=S.log.find(z=>z.id===at.id);S.log=S.log.filter(z=>z!==x);save();tab('log');toast('Session deleted.',()=>S.log=[...S.log,x].sort((a,b)=>a.date<b.date?1:-1))},
  ktoggle(v,b){S.kites=S.kites.map((k,i)=>i==v?{...k,off:!k.off}:k);save();const k=S.kites[v];b.setAttribute('aria-checked',!k.off);b.parentNode.classList.toggle('offk',!!k.off);ranges()},
  kopen(v){const k=S.kites[v];K=v!==''&&k?{i:+v,s:k.s,n:k.n}:{i:-1,s:7,n:''};to('kite')},kadd(){const n=$('kn').value.trim();S.kites=K.i<0?[...S.kites,{s:K.s,n}]:S.kites.map((k,i)=>i===K.i?{...k,s:K.s,n}:k);save();back()},kremove(){const was=S.kites;S.kites=S.kites.filter((_,i)=>i!==K.i);save();tab('me');toast('Kite removed.',()=>S.kites=was)},
+ power(v){S.power=v;save();ranges()},
  ksize(v,b){v=+v;const on=S.kites.some(k=>k.s===v&&!k.off);S.kites=on?S.kites.filter(k=>k.s!==v):[...S.kites.filter(k=>k.s!==v),KITES.find(k=>k.s===v)||{s:v,n:''}];save();pressed(b,!on)},
- next(){if(step<3){step++;return draw('push')}S.ready=true;save();tab('home')},prev(){step--;draw('pop')},
+ next(){tq='';opened.clear();first8=[];if(step<4){step++;return draw('push')}S.ready=true;save();tab('home')},prev(){tq='';opened.clear();first8=[];step--;draw('pop')},
  spotpage:()=>editSpot(spot(at.id)),calc,slice(v){const a=(E.dirs||'o'.repeat(16)).split('');a[v]={o:'g',g:'s',s:'o'}[a[v]];E.dirs=a.join('');E.run=(E.run||0)+1;msg('');dial();$('dial').querySelector(`[data-v="${v}"]`).focus()},
  spotsave(){const s={id:E.id||'s'+Date.now(),name:$('nm').value.trim()||'My spot',lat:E.lat,lon:E.lon,sea:!!E.sea,dirs:E.dirs||null},n=E.isNew||E.moved;S.spots=E.isNew?[...S.spots,s]:S.spots.map(z=>z.id===s.id?s:z);save();if(n)delete fc[s.id];E={};if(at.d>1&&!n)return history.back();at={s:'day',id:s.id,d:0};history.replaceState(at,'');draw('push');if(n)load()},
  delspot(v){if(S.spots.length<2){slideRow(null);return toast('Keep at least one spot.')}const was=S.spots,x=was.find(z=>z.id===v),r=cur.querySelector(`.del[data-v="${v}"]`)?.closest('.pw'),go=()=>{S.spots=S.spots.filter(z=>z.id!==v);save();draw();toast(x.name+' deleted.',()=>S.spots=was)};if(!r||calm.matches)return go();r.style.overflow='hidden';r.animate([{height:r.offsetHeight+'px',opacity:1},{height:0,opacity:0}],{duration:260,easing:EASE,fill:'forwards'}).onfinish=go},
@@ -764,7 +903,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='sf'){const v=$('sq').value.trim();$('sq').blur();if(v)findSpot(v)}});
 /* sliders change only what depends on them; nothing is redrawn under the finger */
 let shown=0;
-document.addEventListener('input',e=>{const i=e.target.id,v=+e.target.value;holding=true;if(e.target.type==='range')pct(e.target);const t=(k,x)=>{if($(k))$(k).textContent=x};
+document.addEventListener('input',e=>{const i=e.target.id,v=+e.target.value;if(i==='tq'){tq=e.target.value;if($('tl'))$('tl').innerHTML=trickList();if($('pl'))$('pl').innerHTML=pickList();if($('sl'))$('sl').innerHTML=setList();return}holding=true;if(e.target.type==='range')pct(e.target);const t=(k,x)=>{if($(k))$(k).textContent=x};
  if(i==='len'){const up=v>(len??shown);len=shown=v;const D=dayInfo(at.id,at.date),P=planOf(),B=make(D,v),was={};cur.querySelectorAll('[data-n]').forEach(x=>was[x.dataset.n]=x.textContent);cur.querySelector('.len label').textContent=hrs(v);$('rows').innerHTML=rowsHtml(B);
   if(!calm.matches)cur.querySelectorAll('[data-n]').forEach(x=>{const o=was[x.dataset.n];if(o===undefined)x.closest('.tr').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE});else if(o!==x.textContent)x.animate([{transform:`translateY(${up?90:-90}%)`},{transform:'none'}],{duration:260,easing:EASE})});
   if(M?.k===edKey())M.len=v;if(S.ed[edKey()]){S.ed[edKey()].len=v;save()}
