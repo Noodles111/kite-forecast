@@ -457,8 +457,8 @@ const ANIM={"big": {"steps": [{"n": "Approach", "c": "Ride fast with the kite ar
 {
 /* ---------- settings ---------- */
 const REF=83;                                   // rider weight (kg) that the kite ranges below were set for
-const PAIR={'13-11':20,'11-9':22,'9-8':26};     // where one kite hands over to the next, knots with gusts counted in
-const GUST=.4,MIN_HOURS=2,MAX_LEN=4;
+const PAIR={'13-11':20,'11-9':24,'9-8':28};     // where one kite hands over to the next, in average knots with ordinary gusts
+const GUST=.4,CALM=1.35,MIN_HOURS=2,MAX_LEN=4;
 const DIR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 const SAY={N:'north',E:'east',S:'south',W:'west',NE:'northeast',SE:'southeast',SW:'southwest',NW:'northwest'};
 const POW=[[-2,'Way under'],[-1,'Bit under'],[0,'Just right'],[1,'Bit over'],[2,'Way over']];
@@ -479,7 +479,7 @@ const jsn=async(u,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort
 
 /* ---------- what's saved on this phone ---------- */
 const okSpot=s=>s&&typeof s.name==='string'&&Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&(s.dirs===null||/^[gso]{16}$/.test(s.dirs));
-const PW={easy:.9,normal:1,full:1.12}; // how early to hand over to the smaller kite
+const PW={easy:.9,normal:1,full:1.06}; // how early to hand over to the smaller kite
 /* the ranges set by hand for the owner's own quiver are left alone */
 const tuned=o=>+o.weight===REF&&[13,11,9,8].every(v=>o.kites?.some(k=>+k.s===v));
 const fresh=()=>({power:'normal',weight:REF,maxWind:38,jump:5,kites:KITES,spots:SPOTS,sel:['kick','sbt','hd','heli'],land:['slide','toe','pop','jump','backroll'],lv:{},plans:[],ed:{},log:[],ready:false});
@@ -491,7 +491,8 @@ const save=()=>put('me',S),spot=id=>S.spots.find(s=>s.id===id)||(S.near?.id===id
 
 /* ---------- kites: weight and quiver set the ranges, sessions fine-tune them ---------- */
 const own=()=>uniq(S.kites.filter(k=>!k.off).map(k=>k.s)).sort((a,b)=>b-a);
-const eff=(a,g)=>a+GUST*Math.max((g??a*1.22)-a,0);
+/* Ordinary gusts (up to about a third over the average) are already in the kite ranges. Only wilder ones push you to a smaller kite. */
+const eff=(a,g)=>a+GUST*Math.max((g??a)-a*CALM,0);
 function base(o){const w=S.weight/REF,p=PW[S.power]||1,end=264/o.at(-1)*w;return o.length?[...o.map((v,i)=>i?Math.min((PAIR[o[i-1]+'-'+v]??230/Math.sqrt(o[i-1]*v))*w*p,end-1.5):208/v*w),end]:[]}
 /* cuts: [start of biggest kite, hand-overs…, end of the smallest kite's normal range].
    Each logged session nudges the boundary next to the kite used. The same spot and water count most. */
@@ -516,7 +517,7 @@ async function load(){
 const days=id=>fc[id]?fc[id].d.time.filter(d=>d>=today()).slice(0,7):[];
 /* One day at one spot: the longest safe, rideable window, or the reason there isn't one */
 const memo=new Map();let stamp='';
-function dayInfo(id,date){const now=JSON.stringify([S.weight,S.maxWind,S.kites,S.log.length,S.log[0]?.id,S.spots,S.near,Object.values(fc).map(x=>x.at),Math.floor(Date.now()/6e5)]);if(now!==stamp){memo.clear();stamp=now}const k=id+date;if(!memo.has(k))memo.set(k,look(id,date));return memo.get(k)}
+function dayInfo(id,date){const now=JSON.stringify([S.weight,S.power,S.maxWind,S.kites,S.log.length,S.log[0]?.id,S.spots,S.near,Object.values(fc).map(x=>x.at),Math.floor(Date.now()/6e5)]);if(now!==stamp){memo.clear();stamp=now}const k=id+date;if(!memo.has(k))memo.set(k,look(id,date));return memo.get(k)}
 function look(id,date){
  const s=spot(id),f=fc[id];if(!s||!f)return null;const n=f.d.time.indexOf(date);if(n<0)return null;
  const rise=f.d.sunrise[n],set=f.d.sunset[n],now=new Date(Date.now()+f.off*1000).toISOString().slice(0,16),ix=o=>o?new Map(o.time.map((t,j)=>[t,j])):null,ki=ix(f.k),wi=ix(f.w),L=[],old=date<today();
@@ -684,7 +685,7 @@ plan(){const s=spot(at.id),D=s&&dayInfo(at.id,at.date),T0=s?`${esc(s.name)}<smal
  if(!D.go){const n=nextGood(at.id,at.date)||nextGood(at.id),t=BY[S.sel.filter(z=>BY[z]&&!solid(z)).map(root)[0]||'jump'];
   return page({ink:1,title:T0,hero:`<h1 style="font-size:44px">${esc(D.why)}</h1><p>${esc(D.reason)}</p>`,body:`${!s.dirs?`<div style="margin-bottom:20px">${btn('spotpage','Set directions','go')}</div>`:''}${n?`<button class="card press lr" data-a="daypick" data-v="${n.date}" style="width:100%;background:var(--go);color:var(--ink)"><span><span style="font-size:15px;font-weight:600">Next good day</span><b style="display:block;margin-top:2px;font-size:25px;line-height:1.1;font-weight:800;font-stretch:112%;letter-spacing:-.035em">${gap(n.date)?dFmt(n.date,{weekday:'long'}):'Today'}, ${Math.round(n.avg)} kn</b></span>${I.next}</button>`:''}
   ${P?btn('drop','Remove session','bad'):''}<div class="sec"><p class="sub">10 minutes at home</p><h2 style="font-size:26px;margin:2px 0 8px">${esc(t.name)}</h2>${dry(dryFor(t))}<p class="sub" style="margin-top:8px">Stop if it hurts.</p></div>`})}
- const mx=maxLen(D),T=Math.min(mx,len??P?.len??(M?.k===edKey()?M.len:S.ed[edKey()]?.len)??2),B=P&&len==null?P:make(D,T),i=D.o.indexOf(D.kite),nx=D.o[i+1],cut=Math.round(D.avg+(D.c[i+1]-D.avg)/GUST),X=D.L.filter(x=>x.h>=D.from&&x.h<D.to),av=k=>{const v=X.map(x=>x[k]).filter(v=>v!=null);return v.length?Math.round(mean(v)):null},sst=av('sst'),rain=X.map(x=>x.rain).filter(v=>v!=null),lv=D.L.map(x=>x.lev),hi=lv.every(v=>v!=null)&&Math.max(...lv)-Math.min(...lv)>.4?D.L.find((x,j)=>j>0&&j<lv.length-1&&lv[j]>=lv[j-1]&&lv[j]>lv[j+1]):null;
+ const mx=maxLen(D),T=Math.min(mx,len??P?.len??(M?.k===edKey()?M.len:S.ed[edKey()]?.len)??2),B=P&&len==null?P:make(D,T),i=D.o.indexOf(D.kite),nx=D.o[i+1],cut=Math.round(D.avg*CALM+(D.c[i+1]-D.avg)/GUST),X=D.L.filter(x=>x.h>=D.from&&x.h<D.to),av=k=>{const v=X.map(x=>x[k]).filter(v=>v!=null);return v.length?Math.round(mean(v)):null},sst=av('sst'),rain=X.map(x=>x.rain).filter(v=>v!=null),lv=D.L.map(x=>x.lev),hi=lv.every(v=>v!=null)&&Math.max(...lv)-Math.min(...lv)>.4?D.L.find((x,j)=>j>0&&j<lv.length-1&&lv[j]>=lv[j-1]&&lv[j]>lv[j+1]):null;
  const note=nx&&cut>D.top?`Gusts over ${cut}, take the ${nx}m.`:nx?`Bring the ${nx}m too.`:'Stop if it builds.';
  const facts=[['Wind',Math.round(D.avg)+' kn '+D.dir],['Gusts',Math.round(D.gust)+' kn'],D.wave!=null?['Waves',r1(D.wave)+' m']:['Water',{flat:'Flat',chop:'Choppy',waves:'Big waves'}[D.water]],['Daylight',D.rise?`${D.rise.replace(/^0/,'')}–${D.set}`:'–'],sst!=null?['Air, water',`${av('temp')??'–'}°, ${sst}°`]:['Air',`${av('temp')??'–'}°${av('feel')!=null?`, feels ${av('feel')}°`:''}`],hi?['High tide',hi.h+':00']:['Rain',rain.length?Math.max(...rain)+'%':'–']];
  return page({fit:1,title:T0,right:'<button class="ib t" data-a="edit">Edit</button>',hero:`<div class="hero"><h1>Take the ${D.kite}m</h1><p>${clock(D.from)} to ${clock(D.to)}. ${note}</p>${D.care?`<div class="care">${I.warn}<span>${esc(D.care)}</span></div>`:''}${curve(D)}</div>`,
