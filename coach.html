@@ -174,8 +174,8 @@ const NL=[['almere','Almeerderstrand',52.338,5.14,0,'gsoooooossgggggg'],
          dirs:'ggssoooo…',           16 letters from north, clockwise: g good, s tricky, o offshore
          level:'…',depth:'…',rules:'…',hazards:'…',seen:'2026-12-30'} */
 const INFO={};
-/* Closed periods that more than one public guide agrees on. [] means kiting is banned; those spots stay out of the list. */
-const SEEN='2026-12-30';for(const[k,open]of Object.entries({almere:[['04-01','10-31']],lauwersmeer:[['06-01','09-30']],lemmer:[['10-01','04-30']],makkum:[['10-01','04-30']],medemblik:[['04-01','09-30']],'grevelingendam-noord':[['03-15','10-31']],rockanje:[['10-01','04-30']],andijk:[],vlissingen:[]}))INFO[k]??={open,seen:SEEN,src:'public spot guides'};
+/* Banned all year: these stay out of the list. Seasonal closures are left out on purpose; the Spot rules button covers them. */
+for(const k of['andijk','vlissingen'])INFO[k]??={open:[],src:'public spot guides'};
 </script>
 <script>
 /* Trick library. Each trick has 5 how-to steps (one per animation stage).
