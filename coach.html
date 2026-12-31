@@ -613,35 +613,44 @@ const nextGood=(id,after='')=>days(id).filter(d=>d>after).map(d=>dayInfo(id,d)).
 /* lv: s = good sessions so far, n = tries, f = last mistake. Learned after GOOD good sessions, then the next trick in the family is up. */
 const GOOD=3,level=id=>{const l=S.lv[id];return l?{...l,s:Math.min(GOOD-1,l.s)}:{s:0,n:10}},family=id=>FAMILIES.find(f=>f[1].includes(id)),good=s=>`${s} of ${GOOD} good sessions`,solid=id=>S.land.includes(id),need=id=>BY[id].needs.find(n=>!solid(n)),root=id=>{let n;while(n=need(id))id=n;return id},under=(id,o=[])=>{for(const n of BY[id].needs)if(!o.includes(n)){o.push(n);under(n,o)}return o};
 const isLoop=t=>t.group===5||t.looped||t.id==='dlt'||t.id==='btd'||t.id==='jtd',MANY={kick:'Kicker jumps',jtd:'Downlooped jump transitions',sbt:'Surface backrolls'},many=t=>MANY[t.id]??(/s$| (to|with|walk|toe)\b|,|blind$|^(Barefoot|Deadman|Tabletop|315|313)/.test(t.name)?t.name:t.name+'s');
+/* Beach tricks go first, on the way out; tricks that end on the beach go last. */
+const OUT_=['bstart','rstart','jstart','bojs'],IN_=['jstop','bjump'],shoreT=z=>OUT_.includes(z)||IN_.includes(z);
+/* How well the day suits a trick that would work anyway: waves are ramps for air, flat water is for landings and slides, light wind for slides, strong wind for height. */
+const suits=(t,D)=>{const h=S.weight/REF,c=t.cond,flat=c.includes('flat'),air=t.id==='kick'||t.jump>=3&&!flat,windy=D.avg>=20*h,soft=D.kite>=12||D.avg<18*h;
+ return(D.water==='waves'?(c.includes('waves')?4:air?2:flat?-2:0):D.water==='flat'?(flat?2:0):0)+(windy&&c.includes('strong')?1.5:0)+(soft?(c.includes('light')?1.5:c.includes('strong')?-1:0):0)};
+/* riders who don't jump yet warm up with turns */
+const jumper=()=>solid('jump')||S.jump>=2&&!S.sel.includes('jump'),WARM=()=>jumper()?'jump':'carve',warmName=r=>r.id==='jump'?'Easy jumps':'Easy turns';
 /* Why a trick doesn't suit the day, or nothing if it does. First loops need a kite at the light end of its range, steady wind and no big waves. */
 function unfit(t,D){
  const e=eff(D.avg,D.gust),k=D.o.indexOf(D.kite),pos=(e-D.c[k])/Math.max(1,D.c[k+1]-D.c[k]),r=D.gust/D.avg,learn=!solid(t.id),wavy=D.water==='waves',flat=D.water==='flat',heavy=S.weight/REF;
  if(learn&&e>=30*heavy)return'needs less wind';
- if(isLoop(t)){if(D.kite>=12||pos>(learn?.55:.85))return'needs less power';if(r>(learn?1.32:1.4))return'needs steadier wind';if(learn&&wavy&&level(t.id).s<2)return'needs calmer water';const m=t.looped?18:t.id==='dlt'||t.id==='btd'||t.id==='jtd'?23:t.id==='heli'?24:26;if(learn?D.avg>m*heavy:D.avg>30*heavy)return'needs less wind'}
+ if(isLoop(t)){if(!t.looped&&(D.kite>=12||pos>(learn?.55:.85)))return'needs less power';if(r>(learn?1.32:1.4))return'needs steadier wind';if(learn&&wavy&&level(t.id).s<2)return'needs calmer water';const m=t.looped?18:t.id==='dlt'||t.id==='btd'||t.id==='jtd'?23:t.id==='heli'?24:26;if(learn?D.avg>m*heavy:D.avg>30*heavy)return'needs less wind'}
+ if(['jstart','bojs','jstop','bjump'].includes(t.id)){if(wavy)return'needs calmer water';if(D.avg>=22*heavy)return'needs less wind';if(r>1.4)return'needs steadier wind'}
  if(t.jump>S.jump)return'needs higher jumps';
  if(t.group===6&&(!flat||r>1.35||D.avg>22*heavy))return'needs flat, steady wind';
  if(t.level>=4&&learn&&r>1.4)return'needs steadier wind';
- if(isLoop(t)||t.cond.includes('any'))return'';
- if(t.cond.includes('waves')&&wavy||t.cond.includes('flat')&&flat||t.cond.includes('light')&&D.kite>=12||t.cond.includes('strong')&&D.avg>=20*heavy)return'';
+ if(isLoop(t)&&!t.looped||t.cond.includes('any'))return'';
+ if(t.cond.includes('waves')&&wavy||t.cond.includes('flat')&&flat||t.cond.includes('strong')&&D.avg>=20*heavy)return'';
  return t.cond.includes('waves')?'needs waves':t.cond.includes('strong')?'needs more wind':'needs flat water'}
 const maxLen=D=>Math.max(1,Math.min(MAX_LEN,D.to-D.from));
 function build(D,len){
  const seen={},fit=[],skip={},no=t=>unfit(t,D);
  for(const id of S.sel.filter(z=>BY[z]&&!solid(z))){const r=root(id),t=BY[r],w=no(t);if(w)(skip[w]??=[]).push(low(many(BY[id])));else if(!seen[r]){seen[r]=1;fit.push({t,to:r===id?null:BY[id]})}}
- const sc=f=>(D.water==='waves'&&f.t.cond.includes('waves')?3:0)+(D.water==='flat'&&f.t.cond.includes('flat')?2:0)+(level(f.t.id).s>0?1.5:0)+(level(f.t.id).f?1:0)+(isLoop(f.t)?1:0)-(f.to?1:0)-f.t.level*.5;
- fit.sort((a,b)=>sc(b)-sc(a));const fresh1=!fit.length&&nextUp(null,D);if(fresh1){fit.push({t:fresh1,fresh:1});seen[fresh1.id]=1}const pick=fit.slice(0,len<=1?2:len<3?3:4),spare=S.land.filter(z=>BY[z]&&z!=='jump'&&z!=='pop'&&!BY[z].solo&&!seen[z]&&!no(BY[z])).sort((a,b)=>BY[b].level-BY[a].level);
+ const sc=f=>suits(f.t,D)+(level(f.t.id).s>0?1.5:0)+(level(f.t.id).f?1:0)+(isLoop(f.t)?1:0)-(f.to?1:0)-f.t.level*.5;
+ fit.sort((a,b)=>sc(b)-sc(a));const beach=fit.filter(f=>shoreT(f.t.id)),starts=beach.filter(f=>OUT_.includes(f.t.id)).slice(0,1),ends=beach.filter(f=>IN_.includes(f.t.id)).slice(0,1);for(let i=fit.length;i--;)if(shoreT(fit[i].t.id))fit.splice(i,1);const fresh1=!fit.length&&nextUp(null,D);if(fresh1){fit.push({t:fresh1,fresh:1});seen[fresh1.id]=1}const pick=fit.slice(0,len<=1?2:len<3?3:4),spare=S.land.filter(z=>BY[z]&&z!=='jump'&&z!=='pop'&&!BY[z].solo&&!seen[z]&&!no(BY[z])).sort((a,b)=>suits(BY[b],D)-suits(BY[a],D)||BY[b].level-BY[a].level);
  while(pick.length<(len>=2?3:2)&&spare.length)pick.push({t:BY[spare.shift()],keep:1});if(!pick.length)pick.push({t:BY.pop,keep:1});
- const end=len<=1?5:10,W=pick.map((_,i)=>i?1:1.4),out=[];let left=len*60-10-end;
+ const end=len<=1?5:10,W=pick.map((_,i)=>i?1:1.4),out=[];const bt=len<=1?5:10;let left=len*60-10-end-bt*(starts.length+ends.length);
  pick.forEach((f,i)=>{const min=i===pick.length-1?left:Math.round(left*W[i]/W.slice(i).reduce((a,b)=>a+b,0)/5)*5,L=level(f.t.id);left-=min;
   out.push({id:f.t.id,min,n:Math.max(3,Math.min(30,Math.floor(min/2),L.n+(i?0:5)+(len>3?5:0))),name:many(f.t),why:f.keep?'Keep it fresh':f.fresh?'New one for you':L.f&&FAULT[L.f]?'Fix: '+low(FAULT[L.f][0]):f.to?'Builds to '+low(f.to.name):[i?'':'Main focus',L.s?good(L.s):i?'Learning':''].filter(Boolean).join(', ')})});
- const rows=[{id:'jump',warm:1,n:5,min:10,name:'Easy jumps',why:'Warm up',first:1},...out,{id:'jump',warm:1,n:end===5?3:5,min:end,name:'Easy jumps',why:'Finish easy'}];
+ const wm=WARM(),name=warmName({id:wm}),side=(l,why)=>l.map(f=>({id:f.t.id,min:bt,n:5,name:many(f.t),why:f.to?'Builds to '+low(f.to.name):why})),
+  rows=[...side(starts,'On your way out'),{id:wm,warm:1,n:5,min:10,name,why:'Warm up',first:1},...out,{id:wm,warm:1,n:end===5?3:5,min:end,name,why:'Finish easy'},...side(ends,'On your way in')];
  const k=Object.keys(skip).sort((a,b)=>skip[b].length-skip[a].length)[0];return{rows,skip:k?`${skip[k].slice(0,3).join(', ')} (${k})`:''}}
 
 /* the plan for the day: the recommendation, or the rider's own version of it. Their tricks and tries stay; time is shared out by tries. */
 const edKey=()=>at.id+'|'+at.date,
  whyOf=(t,D)=>{const w=unfit(t,D),n=!solid(t.id)&&need(t.id),L=level(t.id);return w?{warn:1,why:w[0].toUpperCase()+w.slice(1)}:n?{warn:1,why:'Learn '+low(many(BY[n]))+' first'}:{why:solid(t.id)?'Keep it fresh':L.s?good(L.s):S.sel.includes(t.id)?'Learning':'New for you'}};
 function make(D,len,e=S.ed[edKey()]){const B=build(D,len);if(!e)return B;
- const end=len<=1?5:10,main=e.rows.some(r=>!r.warm),rows=e.rows.map(r=>{const t=BY[r.id],b=B.rows.find(x=>x.id===r.id&&!x.warm===!r.warm);return r.warm?{...r,name:'Easy jumps',why:r.first?'Warm up':'Finish easy',min:main?(r.first?10:end):0}:{...r,name:many(t),...(b?{why:b.why}:whyOf(t,D))}});
+ const end=len<=1?5:10,main=e.rows.some(r=>!r.warm),rows=e.rows.map(r=>{const t=BY[r.id],b=B.rows.find(x=>x.id===r.id&&!x.warm===!r.warm);return r.warm?{...r,name:warmName(r),why:r.first?'Warm up':'Finish easy',min:main?(r.first?10:end):0}:{...r,name:many(t),...(b?{why:b.why}:whyOf(t,D))}});
  const work=rows.filter(r=>!main||!r.warm);let left=len*60-rows.reduce((a,r)=>a+(r.min||0),0);
  work.forEach((r,i)=>{const rest=work.slice(i),w=rest.reduce((a,x)=>a+x.n,0);r.min=rest.length<2?Math.max(5,left):Math.max(5,Math.min(left-5*(rest.length-1),Math.round(left*r.n/w/5)*5));left-=r.min});
  return{rows,skip:''}}
@@ -951,13 +960,13 @@ function menu(title,items){const old=document.activeElement,m=document.createEle
  m.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target.className==='scrim')close();return}close(b.dataset.i!==undefined?items[b.dataset.i][1]:null)};m.onkeydown=e=>{if(e.key==='Escape')close()};an(1,360);m.querySelector('.mbox button').focus({preventScroll:true})}
 function addPlan(){const D=dayInfo(at.id,at.date),T=+$('len').value,p={id:'p'+Date.now(),spot:at.id,name:at.id==='me'?'Near me':spot(at.id).name,date:at.date,len:T,kite:D.kite,avg:Math.round(D.avg),gust:Math.round(D.gust),water:D.water,...make(D,T)};S.plans=[...S.plans,p];if(!save()){S.plans=S.plans.filter(z=>z!==p);toast('Couldn’t save. Turn off private browsing.');return}try{navigator.storage?.persist?.()}catch{}return p}
 /* what to learn next: unlocked, within your jump height, easiest first, following on from the trick just learned */
-const nextUp=(id,D)=>{const okd=t=>t&&!solid(t.id)&&!S.sel.includes(t.id)&&t.group!==6&&!isLoop(t)&&!t.solo&&(!t.lite||t.vid)&&t.jump<=S.jump;if(id){const f=family(id)[1],nx=f.slice(f.indexOf(id)+1).find(z=>!solid(z)),t=nx&&BY[root(nx)];if(okd(t))return t}const top=Math.max(1,...S.land.filter(z=>BY[z]).map(z=>BY[z].level)),near=t=>Math.abs(t.level-top-.4);return TRICKS.filter(t=>okd(t)&&!need(t.id)&&(!D||!unfit(t,D))).sort((a,b)=>b.needs.includes(id)-a.needs.includes(id)||near(a)-near(b)||(a.lite||0)-(b.lite||0)||a.jump-b.jump)[0]};
+const nextUp=(id,D)=>{const okd=t=>t&&!solid(t.id)&&!S.sel.includes(t.id)&&t.group!==6&&!isLoop(t)&&!t.solo&&(!t.lite||t.vid)&&t.jump<=S.jump;if(id){const f=family(id)[1],nx=f.slice(f.indexOf(id)+1).find(z=>!solid(z)),t=nx&&BY[root(nx)];if(okd(t))return t}const top=Math.max(1,...S.land.filter(z=>BY[z]).map(z=>BY[z].level)),near=t=>Math.abs(t.level-top-.4);return TRICKS.filter(t=>okd(t)&&!need(t.id)&&(!D||!unfit(t,D))).sort((a,b)=>b.needs.includes(id)-a.needs.includes(id)||near(a)-near(b)-(D?(suits(a,D)-suits(b,D))*.25:0)||(a.lite||0)-(b.lite||0)||a.jump-b.jump)[0]};
 let M=null; /* the plan being edited */
 function pickList(){const D=dayInfo(at.id,at.date),has=new Set(M.rows.filter(r=>!r.warm).map(r=>r.id)),l=TRICKS.filter(t=>!has.has(t.id)),A=l.filter(t=>S.sel.includes(t.id)&&!solid(t.id)),B=l.filter(t=>solid(t.id)&&!t.solo),
  rows=a=>`<div class="lines">${a.map(t=>{const w=whyOf(t,D);return`<button class="pk press" data-a="picked" data-v="${t.id}"><span><b>${esc(t.name)}</b>${w.warn?`<em>${esc(w.why)}</em>`:''}</span>${I.plus}</button>`}).join('')}</div>`,sec=(h,a)=>a.length?`<div class="sec"><h2>${h}</h2>${rows(a)}</div>`:'';
  if(plain(tq))return(h=>h.length?`<div style="margin-top:14px">${rows(h)}</div>`:none)(hits().filter(t=>!has.has(t.id)));
  return sec('Learning',A)+sec('Learned',B)+`<div class="sec"><h2>All tricks</h2><div class="lines">${FAMILIES.map(([f,ids])=>{const a=ids.filter(z=>!has.has(z)&&!solid(z)&&!S.sel.includes(z)).map(z=>BY[z]);return a.length?`<details><summary><b>${f}</b><span>${a.length}</span>${I.next}</summary>${rows(a)}</details>`:''}).join('')}</div></div>`}
-const edRows=()=>M.rows.map((r,i)=>`<div class="er"><button class="press" data-a="swap" data-v="${i}" ${r.warm?'disabled':''}><b>${r.warm?'Easy jumps':esc(many(BY[r.id]))}</b><span>${r.warm?(r.first?'Warm up':'Finish easy'):'Swap'}</span></button><div class="stp"><button data-a="rep" data-v="${i}:-1" aria-label="Fewer">${I.minus}</button><b id="en${i}">${r.n}</b><button data-a="rep" data-v="${i}:1" aria-label="More">${I.plus}</button></div><button class="ib" data-a="erow" data-v="${i}" aria-label="Remove" ${M.rows.length<2?'disabled':''}>${I.x}</button></div>`).join('')+(M.rows.length<8?`<button class="addt" data-a="swap" data-v="">${I.plus}Add a trick</button>`:'')+(M.own?btn('reset','Back to recommended','q'):'');
+const edRows=()=>M.rows.map((r,i)=>`<div class="er"><button class="press" data-a="swap" data-v="${i}" ${r.warm?'disabled':''}><b>${r.warm?warmName(r):esc(many(BY[r.id]))}</b><span>${r.warm?(r.first?'Warm up':'Finish easy'):'Swap'}</span></button><div class="stp"><button data-a="rep" data-v="${i}:-1" aria-label="Fewer">${I.minus}</button><b id="en${i}">${r.n}</b><button data-a="rep" data-v="${i}:1" aria-label="More">${I.plus}</button></div><button class="ib" data-a="erow" data-v="${i}" aria-label="Remove" ${M.rows.length<2?'disabled':''}>${I.x}</button></div>`).join('')+(M.rows.length<8?`<button class="addt" data-a="swap" data-v="">${I.plus}Add a trick</button>`:'')+(M.own?btn('reset','Back to recommended','q'):'');
 const ACT={
  prog(v,b){prog=v;cur.querySelectorAll('[data-a=prog]').forEach(x=>pressed(x,x===b));$('prog').querySelector('.pg').outerHTML=v==='h'?chart(heights()):chart(tried(v),1);b.scrollIntoView({behavior:calm.matches?'auto':'smooth',inline:'center',block:'nearest'})},
  pt(v,b){const[l,d]=v.split('|'),e=b.closest('.pg');e.querySelectorAll('.pgp button').forEach(x=>x.classList.toggle('on',x===b));e.querySelector('.pgv b').textContent=l;e.querySelector('.pgv span').textContent=d},
@@ -965,7 +974,7 @@ const ACT={
  rep(v){const[i,d]=v.split(':').map(Number),r=M.rows[i],n=Math.max(1,Math.min(40,r.n+d));if(n===r.n)return;r.n=n;r.own=1;$('en'+i).textContent=n},
  erow(v){M.rows.splice(+v,1);$('er').innerHTML=edRows()},
  swap(v){M.at=v===''?null:+v;to('pick',{id:at.id,date:at.date})},
- picked(v){const r={id:v,n:level(v).n},l=M.rows;if(M.at==null){const e=l.at(-1);l.splice(e?.warm&&!e.first?l.length-1:l.length,0,r)}else l[M.at]=r;back()},
+ picked(v){const r={id:v,n:level(v).n},l=M.rows;if(M.at==null&&OUT_.includes(v))l.unshift(r);else if(M.at==null&&IN_.includes(v))l.push(r);else if(M.at==null){const e=l.at(-1);l.splice(e?.warm&&!e.first?l.length-1:l.length,0,r)}else l[M.at]=r;back()},
  reset(){M.rows=null;ACT.editok()},
  editok(){const k=edKey(),D=dayInfo(at.id,at.date),P=planOf();if(M.rows)S.ed[k]={len:M.len,rows:M.rows};else{delete S.ed[k]}if(P)Object.assign(P,{len:M.len,...make(D,M.len)});save();back()},
  addnext(v,b){S.sel=uniq([...S.sel,v]);save();b.outerHTML=`<span class="tag up">Added</span>`},
