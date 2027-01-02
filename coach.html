@@ -520,7 +520,7 @@ const ANIM={"big": {"steps": [{"n": "Approach", "c": "Ride fast with the kite ar
 {
 /* ---------- settings ---------- */
 const REF=83;                                   // rider weight (kg) that the kite ranges below were set for
-const PAIR={'13-11':20,'11-9':24,'9-8':28};     // where one kite hands over to the next, in average knots with ordinary gusts
+const PAIR={'13-11':20,'11-9':23,'9-8':27};     // where one kite hands over to the next, in average knots with ordinary gusts
 const GUST=.4,CALM=1.35,MIN_HOURS=2,MAX_LEN=4;
 const DIR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 const SAY={N:'north',E:'east',S:'south',W:'west',NE:'northeast',SE:'southeast',SW:'southwest',NW:'northwest'};
@@ -595,7 +595,7 @@ function look(id,date){
  const o=own(),c=cuts({spot:id,water}),D={id,date,L,wave,water,o,c,rise:rise?.slice(11,16),set:set?.slice(11,16),avg:mean(L,x=>x.a)};
  for(const x of L){x.th=x.code>=95;x.ok=!x.past&&o.length&&x.a>=c[0]&&x.a<=S.maxWind&&(x.cls==='g'||x.cls==='s')&&!x.th&&!shut}
  let run=[],best=[];for(const x of[...L,null]){if(x?.ok)run.push(x);else{if(run.length>best.length)best=run;run=[]}}
- if(best.length>=MIN_HOURS){const es=best.map(x=>x.e).sort((a,b)=>a-b),e=es[es.length>>1],dirs=uniq(best.filter(x=>x.cls==='s').map(x=>compass(x.dir))),df=best.map(x=>x.diff).filter(v=>v!=null),after=L.find(x=>x.th&&x.h>=best.at(-1).h),care=[];
+ if(best.length>=MIN_HOURS){const es=best.map(x=>x.e).sort((a,b)=>a-b),e=Math.max(mean(es),es[es.length>>1]),dirs=uniq(best.filter(x=>x.cls==='s').map(x=>compass(x.dir))),df=best.map(x=>x.diff).filter(v=>v!=null),after=L.find(x=>x.th&&x.h>=best.at(-1).h),care=[];
   Object.assign(D,{go:true,from:best[0].h,to:best.at(-1).h+1,avg:mean(best,x=>x.a),gust:mean(best,x=>x.g),top:Math.max(...best.map(x=>x.g)),dir:compass(best[best.length>>1].dir),kite:kiteFor(e,o,c)});
   if(after)care.push(`Thunder from ${after.h}:00. Be off the water by then.`);
   if(dirs.length)care.push(`${dirWord(dirs[0])[0].toUpperCase()+dirWord(dirs[0]).slice(1)} wind is tricky here. Check it first.`);
